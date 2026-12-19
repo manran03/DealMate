@@ -1,0 +1,61 @@
+[
+ {
+  "id": "helena-marsh",
+  "name": "Helena Marsh",
+  "role": "Head of Finance Operations",
+  "owns": [
+   "reconciliation",
+   "payments_delay"
+  ],
+  "client": "calder-wren",
+  "email": "helena.marsh@calder-wren.example"
+ },
+ {
+  "id": "tomas-reyl",
+  "name": "Tomas Reyl",
+  "role": "Chief Data Officer",
+  "owns": [
+   "data_quality",
+   "reg_reporting",
+   "data_silos"
+  ],
+  "client": "calder-wren",
+  "email": "tomas.reyl@calder-wren.example"
+ },
+ {
+  "id": "priya-lindqvist",
+  "name": "Priya Lindqvist",
+  "role": "Head of Digital Channels",
+  "owns": [
+   "onboarding",
+   "contact_centre",
+   "customer_churn"
+  ],
+  "client": "calder-wren",
+  "email": "priya.lindqvist@calder-wren.example"
+ },
+ {
+  "id": "owen-tarrant",
+  "name": "Owen Tarrant",
+  "role": "Head of Infrastructure",
+  "owns": [
+   "cloud_cost",
+   "batch_failures",
+   "legacy_core"
+  ],
+  "client": "calder-wren",
+  "email": "owen.tarrant@calder-wren.example"
+ },
+ {
+  "id": "miriam-kess",
+  "name": "Miriam Kess",
+  "role": "Chief Operating Officer",
+  "owns": [
+   "onboarding",
+   "data_quality",
+   "batch_failures"
+  ],
+  "client": "pellworth",
+  "email": "miriam.kess@pellworth.example"
+ }
+]

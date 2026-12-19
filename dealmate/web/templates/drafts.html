@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Drafts{% endblock %}
+{% block main %}
+<div class="head"><div><h1>Drafts</h1><p class="soft">DealMate never sends email. Approve a draft, then copy it or open it in your mail app.</p></div></div>
+<section class="card"><ul class="rows">{% for r in rows %}<li><div style="flex:1"><details><summary><b>{{ r.d.subject }}</b><div class="soft small">{{ r.target }}, {{ r.d.updated | nice_time }}</div></summary><div class="message">{{ r.d.body }}</div></details></div>{% if r.d.status == "draft" %}<a href="{{ r.url }}#message">Review</a>{% endif %}<span class="tag {{ r.d.status }}">{{ r.d.status | capitalize }}</span></li>
+{% else %}<li class="soft">No drafts yet. Open an opportunity or a claimed lead to prepare one.</li>{% endfor %}</ul></section>
+{% endblock %}

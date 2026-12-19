@@ -1,0 +1,12 @@
+[
+ {"id":"keycorp","name":"KeyCorp","aliases":["KeyCorp","KeyBank"],"cik":91576,"industry":"Banking"},
+ {"id":"regions","name":"Regions Financial","aliases":["Regions Financial","Regions Bank"],"cik":1281761,"industry":"Banking"},
+ {"id":"huntington","name":"Huntington Bancshares","aliases":["Huntington Bancshares","Huntington Bank","Huntington National Bank"],"cik":49196,"industry":"Banking"},
+ {"id":"citizens","name":"Citizens Financial Group","aliases":["Citizens Financial Group"],"cik":759944,"industry":"Banking"},
+ {"id":"mtb","name":"M&T Bank","aliases":["M&T Bank","M & T Bank"],"cik":36270,"industry":"Banking"},
+ {"id":"fifth-third","name":"Fifth Third Bancorp","aliases":["Fifth Third"],"cik":35527,"industry":"Banking"},
+ {"id":"truist","name":"Truist Financial","aliases":["Truist"],"cik":92230,"industry":"Banking"},
+ {"id":"pnc","name":"PNC Financial Services","aliases":["PNC Financial","PNC Bank"],"cik":713676,"industry":"Banking"},
+ {"id":"ally","name":"Ally Financial","aliases":["Ally Financial","Ally Bank"],"cik":40729,"industry":"Banking"},
+ {"id":"zions","name":"Zions Bancorporation","aliases":["Zions Bancorp","Zions Bank"],"cik":109380,"industry":"Banking"}
+]

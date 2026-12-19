@@ -1,0 +1,11 @@
+{% if error %}<p class="note warn" role="alert">{{ error }}</p>{% endif %}
+{% if scan %}<div class="scanbox"><span><b>{{ "Live scan" if scan.live else "Saved scan" }}</b> from {{ scan.at | nice_time }}</span>
+{% for s in scan.sources %}<span><span class="tag {{ s.status }}">{{ s.name }}</span> <span class="soft small">{{ s.note }}</span></span>{% endfor %}</div>{% endif %}
+{% for p in leads %}{% set s = p.best.signals[0] %}
+<article class="card lead"><div class="mark num">{{ p.score }}</div>
+<div><h2 style="margin-bottom:2px"><a href="/leads/{{ p.id }}">{{ p.name }}</a></h2>
+<span class="soft">{{ p.best.pain }}. Lead with {{ p.best.offering.name }}{% if p.best.wins %}, backed by {{ p.best.wins }} case stud{{ "y" if p.best.wins == 1 else "ies" }}{% endif %}.</span>
+<blockquote>{{ s.quote }}</blockquote>
+<span class="small"><a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.source }}, {{ s.date | nice_date }}</a> <span class="soft">Contact: {{ (p.contacts[0].name ~ ", " ~ p.contacts[0].role) if p.contacts else "look for the " ~ p.best.offering.buyer_role }}</span></span></div>
+<div>{% if p.claimed %}<span class="tag">{{ "Yours" if p.claimed.id == user.id else p.claimed.name }}</span>{% else %}<form method="post" action="/leads/{{ p.id }}/claim"><button class="btn light">Claim lead</button></form>{% endif %}</div></article>
+{% else %}<section class="card"><h2>No leads yet</h2><p class="soft">Scan the market to find banks with a public reason to talk to Incedo.</p></section>{% endfor %}

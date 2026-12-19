@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="head"><h1>Hello {{ user.name.split()[0] }}</h1><span class="soft">{{ today.strftime("%A, %d %B %Y") }}</span></div>
+{% if best %}
+<section class="card best">
+  <div><p class="label">Your best opportunity today: {{ best.client }}</p>
+  <h2>{{ best.offering.name }}</h2>
+  <p>{{ best.counts | counts }} point to {{ best.pain | lower }}. {{ best.client }} has not bought this offering{% if best.sow_days and best.sow_days > 0 %}, and its SOW ends in {{ best.sow_days }} days{% endif %}.</p>
+  <a class="btn light" href="/accounts/{{ best.client_id }}/opportunities/{{ best.offering.id }}">See the evidence</a></div>
+  <div class="score"><b class="num">{{ best.score }}</b>out of 100</div>
+</section>
+{% else %}<section class="card"><h2>No opportunities yet</h2><p class="soft">None of your accounts has evidence of a problem that an unbought offering solves.</p></section>{% endif %}
+<section class="card figures">
+  <div><span class="label">Open pipeline</span><b class="num">{{ pipeline | money }}</b></div>
+  <div><span class="label">Open deals</span><b class="num">{{ open_deals | length }}</b></div>
+  <div><span class="label">Renewals in 120 days</span><b class="num">{{ renewals | length }}</b></div>
+  <div><span class="label">Drafts to review</span><b class="num"><a href="/drafts">{{ waiting | length }}</a></b></div>
+</section>
+<div class="half">
+  <section class="card"><h2>More opportunities</h2><ul class="rows">
+    {% for o in opps %}<li><div><a href="/accounts/{{ o.client_id }}/opportunities/{{ o.offering.id }}"><b>{{ o.offering.name }}</b></a><div class="soft small">{{ o.client }}: {{ o.pain | lower }}</div></div><span class="mark num">{{ o.score }}</span></li>
+    {% else %}<li class="soft">Nothing else right now.</li>{% endfor %}</ul></section>
+  <section class="card"><h2>New leads</h2><ul class="rows">
+    {% for p in leads %}<li><div><a href="/leads/{{ p.id }}"><b>{{ p.name }}</b></a><div class="soft small">{{ p.best.pain }}: {{ p.best.offering.name }}</div></div><span class="mark num">{{ p.score }}</span></li>
+    {% else %}<li class="soft">No leads yet.&nbsp;<a href="/leads">Scan the market</a></li>{% endfor %}</ul></section>
+  <section class="card"><h2>Renewals coming up</h2><ul class="rows">
+    {% for r in renewals %}<li><div><a href="/accounts/{{ r.id }}"><b>{{ r.name }}</b></a><div class="soft small">SOW ends {{ r.sow_end | nice_date }}</div></div><span class="tag {{ 'Amber' if r.days <= 90 }}">{{ r.days }} days</span></li>
+    {% else %}<li class="soft">None in the next 120 days.</li>{% endfor %}</ul></section>
+  <section class="card"><h2>Deals by stage</h2><ul class="rows">
+    {% for s, n in stages %}<li><span>{{ s }}</span><b class="num">{{ n }}</b></li>{% endfor %}</ul></section>
+</div>
+{% endblock %}

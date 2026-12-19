@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}My accounts{% endblock %}
+{% block main %}
+<div class="head"><div><h1>My accounts</h1><p class="soft">Only clients assigned to you, soonest renewal first.</p></div></div>
+<section class="card scroll"><table><thead><tr><th>Client</th><th>Health</th><th>Buys today</th><th>SOW ends</th><th>Opportunities</th></tr></thead><tbody>
+{% for a in rows %}<tr><td><a href="/accounts/{{ a.id }}"><b>{{ a.name }}</b></a><div class="soft small">{{ a.industry }}</div></td>
+<td><span class="tag {{ a.health }}">{{ a.health }}</span></td><td>{{ a.bought | sort | join(", ") }}</td><td>{{ a.sow_end | nice_date }}</td>
+<td>{% if a.opps %}<b class="num">{{ a.opps | length }}</b> <span class="soft small">best score {{ a.opps[0].score }}</span>{% else %}<span class="soft">None found</span>{% endif %}</td></tr>{% endfor %}
+</tbody></table></section>
+{% endblock %}

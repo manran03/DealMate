@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Leads{% endblock %}
+{% block main %}
+<div class="head"><div><h1>Leads</h1><p class="soft">Companies with a recent public signal, ranked by strength, recency and likeness to past wins.</p></div>
+<button class="btn" hx-post="/leads/scan" hx-target="#leads" hx-disabled-elt="this" hx-indicator="#busy">Scan market</button></div>
+<p class="note htmx-indicator" id="busy" role="status">Reading public filings and news. This can take up to a minute.</p>
+<div id="leads">{% include "_leads.html" %}</div>
+{% endblock %}

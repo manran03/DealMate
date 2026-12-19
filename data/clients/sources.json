@@ -1,0 +1,1994 @@
+[
+ {
+  "id": "CWB-1001",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Month-end breaks queue growing",
+  "text": "The breaks queue for the card ledger stands at 290 and Card Ops expects month-end to slip by 2 hours.",
+  "date": "2026-06-22"
+ },
+ {
+  "id": "CWB-1002",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Month-end breaks queue growing",
+  "text": "The breaks queue for the loan system stands at 281 and Treasury Ops expects month-end to slip by 7 hours.",
+  "date": "2026-06-24"
+ },
+ {
+  "id": "CWB-1003",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Duplicate customer records in loan system",
+  "text": "351 duplicate customer records found in the loan system. Branch Ops cannot tell which one is correct.",
+  "date": "2026-06-24"
+ },
+ {
+  "id": "CWB-1004",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "New starter access, Pune",
+  "text": "Please give a new starter in Pune access to the securities ledger.",
+  "date": "2026-06-26"
+ },
+ {
+  "id": "CWB-1005",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Overnight batch overran",
+  "text": "The overnight batch for the payments hub finished 2 hours late. Restarted by the support team.",
+  "date": "2026-06-25"
+ },
+ {
+  "id": "CWB-1006",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "New starter access, Boston",
+  "text": "Please give a new starter in Boston access to the securities ledger.",
+  "date": "2026-06-27"
+ },
+ {
+  "id": "CWB-1007",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Update distribution list",
+  "text": "Remove 5 leavers from the Card Ops distribution list.",
+  "date": "2026-06-28"
+ },
+ {
+  "id": "CWB-1008",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Printer fault, Leeds floor 9",
+  "text": "Printer is offline in Leeds. Engineer booked.",
+  "date": "2026-06-30"
+ },
+ {
+  "id": "CWB-1009",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Daily treasury ledger reconciliation not finished",
+  "text": "The treasury ledger reconciliation was still open at 14:00. Branch Ops cleared 203 items by hand from a spreadsheet.",
+  "date": "2026-06-29"
+ },
+ {
+  "id": "CWB-1010",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Regression after GL release",
+  "text": "A regression in the GL screen was found by Treasury Ops after release and has been patched.",
+  "date": "2026-06-30"
+ },
+ {
+  "id": "CWB-1011",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Printer fault, Boston floor 9",
+  "text": "Printer is offline in Boston. Engineer booked.",
+  "date": "2026-06-30"
+ },
+ {
+  "id": "CWB-1012",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "False positive on card block",
+  "text": "A card was blocked by a false positive. Finance Ops released it the same day.",
+  "date": "2026-07-02"
+ },
+ {
+  "id": "CWB-1013",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Matching rules miss part payments",
+  "text": "Current matching rules do not handle part payments from the securities ledger. About 473 items a day go to manual review.",
+  "date": "2026-07-01"
+ },
+ {
+  "id": "CWB-1014",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Regression after securities ledger release",
+  "text": "A regression in the securities ledger screen was found by Treasury Ops after release and has been patched.",
+  "date": "2026-07-02"
+ },
+ {
+  "id": "CWB-1015",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Overnight batch overran",
+  "text": "The overnight batch for the payments hub finished 7 hours late. Restarted by the support team.",
+  "date": "2026-07-05"
+ },
+ {
+  "id": "CWB-1016",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Daily GL reconciliation not finished",
+  "text": "The GL reconciliation was still open at 17:00. Finance Ops cleared 175 items by hand from a spreadsheet.",
+  "date": "2026-07-06"
+ },
+ {
+  "id": "CWB-1017",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Printer fault, Leeds floor 5",
+  "text": "Printer is offline in Leeds. Engineer booked.",
+  "date": "2026-07-06"
+ },
+ {
+  "id": "CWB-1018",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Change report column order",
+  "text": "Branch Ops would like the date column first in the payments hub export.",
+  "date": "2026-07-06"
+ },
+ {
+  "id": "CWB-1019",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Month-end breaks queue growing",
+  "text": "The breaks queue for the card ledger stands at 372 and Card Ops expects month-end to slip by 2 hours.",
+  "date": "2026-07-07"
+ },
+ {
+  "id": "CWB-1020",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "VPN drops in Leeds",
+  "text": "VPN disconnects every 4 hours for users in Leeds. Router replaced.",
+  "date": "2026-07-11"
+ },
+ {
+  "id": "CWB-1021",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Update distribution list",
+  "text": "Remove 9 leavers from the Risk Reporting distribution list.",
+  "date": "2026-07-11"
+ },
+ {
+  "id": "CWB-1022",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Month-end breaks queue growing",
+  "text": "The breaks queue for the GL stands at 245 and Treasury Ops expects month-end to slip by 2 hours.",
+  "date": "2026-07-12"
+ },
+ {
+  "id": "CWB-1023",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Update distribution list",
+  "text": "Remove 9 leavers from the Card Ops distribution list.",
+  "date": "2026-07-12"
+ },
+ {
+  "id": "CWB-1024",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Branch Ops still matching by hand",
+  "text": "Branch Ops is tying out the treasury ledger line by line in Excel. It took 9 hours today for 377 rows.",
+  "date": "2026-07-13"
+ },
+ {
+  "id": "CWB-1025",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Missing lineage for payments hub fields",
+  "text": "Audit asked where 207 fields come from. There is missing lineage between the payments hub and the report.",
+  "date": "2026-07-12"
+ },
+ {
+  "id": "CWB-1026",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Regression after loan system release",
+  "text": "A regression in the loan system screen was found by Branch Ops after release and has been patched.",
+  "date": "2026-07-16"
+ },
+ {
+  "id": "CWB-1027",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Duplicate customer records in securities ledger",
+  "text": "183 duplicate customer records found in the securities ledger. Risk Reporting cannot tell which one is correct.",
+  "date": "2026-07-15"
+ },
+ {
+  "id": "CWB-1028",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "VPN drops in London",
+  "text": "VPN disconnects every 9 hours for users in London. Router replaced.",
+  "date": "2026-07-17"
+ },
+ {
+  "id": "CWB-1029",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "VPN drops in Boston",
+  "text": "VPN disconnects every 7 hours for users in Boston. Router replaced.",
+  "date": "2026-07-18"
+ },
+ {
+  "id": "CWB-1030",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Shared mailbox for Finance Ops",
+  "text": "Finance Ops needs a shared mailbox with 7 members.",
+  "date": "2026-07-17"
+ },
+ {
+  "id": "CWB-1031",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Laptop replacement, Dublin",
+  "text": "Battery fault on a laptop in Dublin. Replacement sent.",
+  "date": "2026-07-20"
+ },
+ {
+  "id": "CWB-1032",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "New starter access, London",
+  "text": "Please give a new starter in London access to the card ledger.",
+  "date": "2026-07-20"
+ },
+ {
+  "id": "CWB-1033",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Change report column order",
+  "text": "Branch Ops would like the date column first in the card ledger export.",
+  "date": "2026-07-19"
+ },
+ {
+  "id": "CWB-1034",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Shared mailbox for Risk Reporting",
+  "text": "Risk Reporting needs a shared mailbox with 4 members.",
+  "date": "2026-07-23"
+ },
+ {
+  "id": "CWB-1035",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Change report column order",
+  "text": "Finance Ops would like the date column first in the GL export.",
+  "date": "2026-07-22"
+ },
+ {
+  "id": "CWB-1036",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "New starter access, Pune",
+  "text": "Please give a new starter in Pune access to the loan system.",
+  "date": "2026-07-24"
+ },
+ {
+  "id": "CWB-1037",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Password reset for Treasury Ops",
+  "text": "User in Treasury Ops locked out after leave. Reset completed.",
+  "date": "2026-07-25"
+ },
+ {
+  "id": "CWB-1038",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Printer fault, Boston floor 6",
+  "text": "Printer is offline in Boston. Engineer booked.",
+  "date": "2026-07-26"
+ },
+ {
+  "id": "CWB-1039",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Batch job retry needed",
+  "text": "One batch job feeding the treasury ledger failed and passed on retry.",
+  "date": "2026-07-27"
+ },
+ {
+  "id": "CWB-1040",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Identity check queue backed up",
+  "text": "The identity check queue holds 158 applications. Dublin customers are calling for updates.",
+  "date": "2026-07-26"
+ },
+ {
+  "id": "CWB-1041",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Missing lineage for loan system fields",
+  "text": "Audit asked where 456 fields come from. There is missing lineage between the loan system and the report.",
+  "date": "2026-07-27"
+ },
+ {
+  "id": "CWB-1042",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Printer fault, Dublin floor 2",
+  "text": "Printer is offline in Dublin. Engineer booked.",
+  "date": "2026-07-29"
+ },
+ {
+  "id": "CWB-1043",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Daily GL reconciliation not finished",
+  "text": "The GL reconciliation was still open at 11:00. Risk Reporting cleared 187 items by hand from a spreadsheet.",
+  "date": "2026-07-28"
+ },
+ {
+  "id": "CWB-1044",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Update distribution list",
+  "text": "Remove 6 leavers from the Risk Reporting distribution list.",
+  "date": "2026-07-29"
+ },
+ {
+  "id": "CWB-1045",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Regulatory return needs rework",
+  "text": "The regulatory return was sent back with 105 queries. Risk Reporting spent 6 hours tracing numbers to the card ledger.",
+  "date": "2026-07-31"
+ },
+ {
+  "id": "CWB-1046",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Regression after card ledger release",
+  "text": "A regression in the card ledger screen was found by Finance Ops after release and has been patched.",
+  "date": "2026-08-03"
+ },
+ {
+  "id": "CWB-1047",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Batch job retry needed",
+  "text": "One batch job feeding the loan system failed and passed on retry.",
+  "date": "2026-08-04"
+ },
+ {
+  "id": "CWB-1048",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "New starter access, Leeds",
+  "text": "Please give a new starter in Leeds access to the treasury ledger.",
+  "date": "2026-08-05"
+ },
+ {
+  "id": "CWB-1049",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Change report column order",
+  "text": "Treasury Ops would like the date column first in the treasury ledger export.",
+  "date": "2026-08-03"
+ },
+ {
+  "id": "CWB-1050",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Shared mailbox for Branch Ops",
+  "text": "Branch Ops needs a shared mailbox with 4 members.",
+  "date": "2026-08-04"
+ },
+ {
+  "id": "CWB-1051",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Update distribution list",
+  "text": "Remove 2 leavers from the Card Ops distribution list.",
+  "date": "2026-08-06"
+ },
+ {
+  "id": "CWB-1052",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "New starter access, Leeds",
+  "text": "Please give a new starter in Leeds access to the GL.",
+  "date": "2026-08-05"
+ },
+ {
+  "id": "CWB-1053",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Laptop replacement, London",
+  "text": "Battery fault on a laptop in London. Replacement sent.",
+  "date": "2026-08-07"
+ },
+ {
+  "id": "CWB-1054",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Password reset for Finance Ops",
+  "text": "User in Finance Ops locked out after leave. Reset completed.",
+  "date": "2026-08-10"
+ },
+ {
+  "id": "CWB-1055",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Laptop replacement, Pune",
+  "text": "Battery fault on a laptop in Pune. Replacement sent.",
+  "date": "2026-08-08"
+ },
+ {
+  "id": "CWB-1056",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Batch job retry needed",
+  "text": "One batch job feeding the loan system failed and passed on retry.",
+  "date": "2026-08-12"
+ },
+ {
+  "id": "CWB-1057",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Printer fault, Leeds floor 6",
+  "text": "Printer is offline in Leeds. Engineer booked.",
+  "date": "2026-08-11"
+ },
+ {
+  "id": "CWB-1058",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Regression after GL release",
+  "text": "A regression in the GL screen was found by Branch Ops after release and has been patched.",
+  "date": "2026-08-14"
+ },
+ {
+  "id": "CWB-1059",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Cloud bill above forecast",
+  "text": "This month's cloud bill is 466 percent of plan for the analytics account. No one can say which team caused it.",
+  "date": "2026-08-12"
+ },
+ {
+  "id": "CWB-1060",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Laptop replacement, Leeds",
+  "text": "Battery fault on a laptop in Leeds. Replacement sent.",
+  "date": "2026-08-16"
+ },
+ {
+  "id": "CWB-1061",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Change report column order",
+  "text": "Finance Ops would like the date column first in the loan system export.",
+  "date": "2026-08-16"
+ },
+ {
+  "id": "CWB-1062",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Printer fault, London floor 6",
+  "text": "Printer is offline in London. Engineer booked.",
+  "date": "2026-08-16"
+ },
+ {
+  "id": "CWB-1063",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Update distribution list",
+  "text": "Remove 9 leavers from the Finance Ops distribution list.",
+  "date": "2026-08-15"
+ },
+ {
+  "id": "CWB-1064",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Duplicate customer records in card ledger",
+  "text": "452 duplicate customer records found in the card ledger. Finance Ops cannot tell which one is correct.",
+  "date": "2026-08-17"
+ },
+ {
+  "id": "CWB-1065",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Identity check queue backed up",
+  "text": "The identity check queue holds 296 applications. Pune customers are calling for updates.",
+  "date": "2026-08-18"
+ },
+ {
+  "id": "CWB-1066",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Password reset for Risk Reporting",
+  "text": "User in Risk Reporting locked out after leave. Reset completed.",
+  "date": "2026-08-21"
+ },
+ {
+  "id": "CWB-1067",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Change report column order",
+  "text": "Risk Reporting would like the date column first in the treasury ledger export.",
+  "date": "2026-08-22"
+ },
+ {
+  "id": "CWB-1068",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Nostro balances late again",
+  "text": "Nostro matching for the loan system finished 3 hours late, so Risk Reporting missed the cut-off.",
+  "date": "2026-08-21"
+ },
+ {
+  "id": "CWB-1069",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "VPN drops in Dublin",
+  "text": "VPN disconnects every 7 hours for users in Dublin. Router replaced.",
+  "date": "2026-08-22"
+ },
+ {
+  "id": "CWB-1070",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Regression after GL release",
+  "text": "A regression in the GL screen was found by Branch Ops after release and has been patched.",
+  "date": "2026-08-25"
+ },
+ {
+  "id": "CWB-1071",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Business account opening takes days",
+  "text": "Account opening for a business customer in Dublin has waited 4 days for documents to be re-keyed.",
+  "date": "2026-08-23"
+ },
+ {
+  "id": "CWB-1072",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Laptop replacement, Leeds",
+  "text": "Battery fault on a laptop in Leeds. Replacement sent.",
+  "date": "2026-08-24"
+ },
+ {
+  "id": "CWB-1073",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Change report column order",
+  "text": "Risk Reporting would like the date column first in the treasury ledger export.",
+  "date": "2026-08-24"
+ },
+ {
+  "id": "CWB-1074",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Long call wait reported",
+  "text": "Customers in Leeds reported a long call wait on Monday morning.",
+  "date": "2026-08-25"
+ },
+ {
+  "id": "CWB-1075",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Month-end breaks queue growing",
+  "text": "The breaks queue for the card ledger stands at 334 and Branch Ops expects month-end to slip by 8 hours.",
+  "date": "2026-08-28"
+ },
+ {
+  "id": "CWB-1076",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Printer fault, Pune floor 3",
+  "text": "Printer is offline in Pune. Engineer booked.",
+  "date": "2026-08-29"
+ },
+ {
+  "id": "CWB-1077",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Shared mailbox for Card Ops",
+  "text": "Card Ops needs a shared mailbox with 8 members.",
+  "date": "2026-08-28"
+ },
+ {
+  "id": "CWB-1078",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Update distribution list",
+  "text": "Remove 2 leavers from the Branch Ops distribution list.",
+  "date": "2026-08-30"
+ },
+ {
+  "id": "CWB-1079",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Shared mailbox for Card Ops",
+  "text": "Card Ops needs a shared mailbox with 5 members.",
+  "date": "2026-08-31"
+ },
+ {
+  "id": "CWB-1080",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Regulatory return needs rework",
+  "text": "The regulatory return was sent back with 325 queries. Branch Ops spent 6 hours tracing numbers to the loan system.",
+  "date": "2026-09-03"
+ },
+ {
+  "id": "CWB-1081",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Cloud bill above forecast",
+  "text": "This month's cloud bill is 404 percent of plan for the analytics account. No one can say which team caused it.",
+  "date": "2026-09-03"
+ },
+ {
+  "id": "CWB-1082",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Matching rules miss part payments",
+  "text": "Current matching rules do not handle part payments from the payments hub. About 231 items a day go to manual review.",
+  "date": "2026-09-03"
+ },
+ {
+  "id": "CWB-1083",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "VPN drops in Dublin",
+  "text": "VPN disconnects every 2 hours for users in Dublin. Router replaced.",
+  "date": "2026-09-04"
+ },
+ {
+  "id": "CWB-1084",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Business account opening takes days",
+  "text": "Account opening for a business customer in Pune has waited 6 days for documents to be re-keyed.",
+  "date": "2026-09-03"
+ },
+ {
+  "id": "CWB-1085",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "New starter access, Pune",
+  "text": "Please give a new starter in Pune access to the GL.",
+  "date": "2026-09-05"
+ },
+ {
+  "id": "CWB-1086",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Printer fault, London floor 6",
+  "text": "Printer is offline in London. Engineer booked.",
+  "date": "2026-09-06"
+ },
+ {
+  "id": "CWB-1087",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Shared mailbox for Treasury Ops",
+  "text": "Treasury Ops needs a shared mailbox with 5 members.",
+  "date": "2026-09-08"
+ },
+ {
+  "id": "CWB-1088",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Password reset for Risk Reporting",
+  "text": "User in Risk Reporting locked out after leave. Reset completed.",
+  "date": "2026-09-07"
+ },
+ {
+  "id": "CWB-1089",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Duplicate customer records in treasury ledger",
+  "text": "293 duplicate customer records found in the treasury ledger. Treasury Ops cannot tell which one is correct.",
+  "date": "2026-09-11"
+ },
+ {
+  "id": "CWB-1090",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Branch Ops still matching by hand",
+  "text": "Branch Ops is tying out the treasury ledger line by line in Excel. It took 8 hours today for 453 rows.",
+  "date": "2026-09-12"
+ },
+ {
+  "id": "CWB-1091",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Change report column order",
+  "text": "Card Ops would like the date column first in the securities ledger export.",
+  "date": "2026-09-10"
+ },
+ {
+  "id": "CWB-1092",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Printer fault, Leeds floor 6",
+  "text": "Printer is offline in Leeds. Engineer booked.",
+  "date": "2026-09-10"
+ },
+ {
+  "id": "CWB-1093",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "VPN drops in Dublin",
+  "text": "VPN disconnects every 2 hours for users in Dublin. Router replaced.",
+  "date": "2026-09-13"
+ },
+ {
+  "id": "CWB-1094",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Idle cluster left running in London",
+  "text": "An idle cluster in the London environment ran for 4 days with no jobs.",
+  "date": "2026-09-15"
+ },
+ {
+  "id": "CWB-1095",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Password reset for Branch Ops",
+  "text": "User in Branch Ops locked out after leave. Reset completed.",
+  "date": "2026-09-16"
+ },
+ {
+  "id": "CWB-1096",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "New starter access, Leeds",
+  "text": "Please give a new starter in Leeds access to the card ledger.",
+  "date": "2026-09-15"
+ },
+ {
+  "id": "CWB-1097",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Branch Ops still matching by hand",
+  "text": "Branch Ops is tying out the securities ledger line by line in Excel. It took 9 hours today for 273 rows.",
+  "date": "2026-09-18"
+ },
+ {
+  "id": "CWB-1098",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Cloud bill above forecast",
+  "text": "This month's cloud bill is 283 percent of plan for the analytics account. No one can say which team caused it.",
+  "date": "2026-09-18"
+ },
+ {
+  "id": "CWB-1099",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Font too small on treasury ledger screen",
+  "text": "Request from Risk Reporting to increase the font on the treasury ledger screen.",
+  "date": "2026-09-17"
+ },
+ {
+  "id": "CWB-1100",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Printer fault, Dublin floor 7",
+  "text": "Printer is offline in Dublin. Engineer booked.",
+  "date": "2026-09-18"
+ },
+ {
+  "id": "CWB-1101",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Password reset for Branch Ops",
+  "text": "User in Branch Ops locked out after leave. Reset completed.",
+  "date": "2026-09-18"
+ },
+ {
+  "id": "CWB-1102",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Regulatory return needs rework",
+  "text": "The regulatory return was sent back with 235 queries. Finance Ops spent 5 hours tracing numbers to the loan system.",
+  "date": "2026-09-22"
+ },
+ {
+  "id": "CWB-1103",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Shared mailbox for Risk Reporting",
+  "text": "Risk Reporting needs a shared mailbox with 2 members.",
+  "date": "2026-09-21"
+ },
+ {
+  "id": "CWB-1104",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Change report column order",
+  "text": "Finance Ops would like the date column first in the treasury ledger export.",
+  "date": "2026-09-23"
+ },
+ {
+  "id": "CWB-1105",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Duplicate customer records in loan system",
+  "text": "232 duplicate customer records found in the loan system. Branch Ops cannot tell which one is correct.",
+  "date": "2026-09-22"
+ },
+ {
+  "id": "CWB-1106",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "VPN drops in London",
+  "text": "VPN disconnects every 4 hours for users in London. Router replaced.",
+  "date": "2026-09-25"
+ },
+ {
+  "id": "CWB-1107",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Shared mailbox for Branch Ops",
+  "text": "Branch Ops needs a shared mailbox with 3 members.",
+  "date": "2026-09-26"
+ },
+ {
+  "id": "CWB-1108",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Batch job retry needed",
+  "text": "One batch job feeding the card ledger failed and passed on retry.",
+  "date": "2026-09-26"
+ },
+ {
+  "id": "CWB-1109",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Regression after loan system release",
+  "text": "A regression in the loan system screen was found by Finance Ops after release and has been patched.",
+  "date": "2026-09-29"
+ },
+ {
+  "id": "CWB-1110",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Font too small on loan system screen",
+  "text": "Request from Branch Ops to increase the font on the loan system screen.",
+  "date": "2026-09-27"
+ },
+ {
+  "id": "CWB-1111",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Printer fault, London floor 6",
+  "text": "Printer is offline in London. Engineer booked.",
+  "date": "2026-09-29"
+ },
+ {
+  "id": "CWB-1112",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Long call wait reported",
+  "text": "Customers in Leeds reported a long call wait on Monday morning.",
+  "date": "2026-09-30"
+ },
+ {
+  "id": "CWB-1113",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "200 unmatched breaks in card ledger",
+  "text": "There are 200 unmatched breaks left over from yesterday in the card ledger. Risk Reporting has asked for extra people to clear them.",
+  "date": "2026-09-29"
+ },
+ {
+  "id": "CWB-1114",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Change report column order",
+  "text": "Card Ops would like the date column first in the card ledger export.",
+  "date": "2026-09-30"
+ },
+ {
+  "id": "CWB-1115",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Password reset for Finance Ops",
+  "text": "User in Finance Ops locked out after leave. Reset completed.",
+  "date": "2026-10-04"
+ },
+ {
+  "id": "CWB-1116",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Nostro balances late again",
+  "text": "Nostro matching for the card ledger finished 5 hours late, so Finance Ops missed the cut-off.",
+  "date": "2026-10-03"
+ },
+ {
+  "id": "CWB-1117",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Regulatory return needs rework",
+  "text": "The regulatory return was sent back with 444 queries. Card Ops spent 2 hours tracing numbers to the loan system.",
+  "date": "2026-10-04"
+ },
+ {
+  "id": "CWB-1118",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Printer fault, Pune floor 2",
+  "text": "Printer is offline in Pune. Engineer booked.",
+  "date": "2026-10-05"
+ },
+ {
+  "id": "CWB-1119",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Daily payments hub reconciliation not finished",
+  "text": "The payments hub reconciliation was still open at 16:00. Treasury Ops cleared 271 items by hand from a spreadsheet.",
+  "date": "2026-10-06"
+ },
+ {
+  "id": "CWB-1120",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Business account opening takes days",
+  "text": "Account opening for a business customer in London has waited 2 days for documents to be re-keyed.",
+  "date": "2026-10-06"
+ },
+ {
+  "id": "CWB-1121",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Regression after GL release",
+  "text": "A regression in the GL screen was found by Branch Ops after release and has been patched.",
+  "date": "2026-10-09"
+ },
+ {
+  "id": "CWB-1122",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "VPN drops in Dublin",
+  "text": "VPN disconnects every 6 hours for users in Dublin. Router replaced.",
+  "date": "2026-10-10"
+ },
+ {
+  "id": "CWB-1123",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Change report column order",
+  "text": "Card Ops would like the date column first in the securities ledger export.",
+  "date": "2026-10-09"
+ },
+ {
+  "id": "CWB-1124",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Overnight batch overran",
+  "text": "The overnight batch for the loan system finished 8 hours late. Restarted by the support team.",
+  "date": "2026-10-09"
+ },
+ {
+  "id": "CWB-1125",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "New starter access, Boston",
+  "text": "Please give a new starter in Boston access to the GL.",
+  "date": "2026-10-12"
+ },
+ {
+  "id": "CWB-1126",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "VPN drops in Boston",
+  "text": "VPN disconnects every 8 hours for users in Boston. Router replaced.",
+  "date": "2026-10-12"
+ },
+ {
+  "id": "CWB-1127",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Update distribution list",
+  "text": "Remove 4 leavers from the Treasury Ops distribution list.",
+  "date": "2026-10-14"
+ },
+ {
+  "id": "CWB-1128",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "False positive on card block",
+  "text": "A card was blocked by a false positive. Branch Ops released it the same day.",
+  "date": "2026-10-16"
+ },
+ {
+  "id": "CWB-1129",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Laptop replacement, Boston",
+  "text": "Battery fault on a laptop in Boston. Replacement sent.",
+  "date": "2026-10-16"
+ },
+ {
+  "id": "CWB-1130",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Printer fault, Boston floor 9",
+  "text": "Printer is offline in Boston. Engineer booked.",
+  "date": "2026-10-17"
+ },
+ {
+  "id": "CWB-1131",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Daily loan system reconciliation not finished",
+  "text": "The loan system reconciliation was still open at 11:00. Card Ops cleared 300 items by hand from a spreadsheet.",
+  "date": "2026-10-18"
+ },
+ {
+  "id": "CWB-1132",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Cloud bill above forecast",
+  "text": "This month's cloud bill is 391 percent of plan for the analytics account. No one can say which team caused it.",
+  "date": "2026-10-17"
+ },
+ {
+  "id": "CWB-1133",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "New starter access, Dublin",
+  "text": "Please give a new starter in Dublin access to the loan system.",
+  "date": "2026-10-17"
+ },
+ {
+  "id": "CWB-1134",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Regression after payments hub release",
+  "text": "A regression in the payments hub screen was found by Treasury Ops after release and has been patched.",
+  "date": "2026-10-18"
+ },
+ {
+  "id": "CWB-1135",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Overnight batch overran",
+  "text": "The overnight batch for the GL finished 9 hours late. Restarted by the support team.",
+  "date": "2026-10-19"
+ },
+ {
+  "id": "CWB-1136",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Laptop replacement, Dublin",
+  "text": "Battery fault on a laptop in Dublin. Replacement sent.",
+  "date": "2026-10-21"
+ },
+ {
+  "id": "CWB-1137",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Font too small on treasury ledger screen",
+  "text": "Request from Finance Ops to increase the font on the treasury ledger screen.",
+  "date": "2026-10-23"
+ },
+ {
+  "id": "CWB-1138",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "New starter access, Boston",
+  "text": "Please give a new starter in Boston access to the securities ledger.",
+  "date": "2026-10-22"
+ },
+ {
+  "id": "CWB-1139",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Overnight batch overran",
+  "text": "The overnight batch for the GL finished 3 hours late. Restarted by the support team.",
+  "date": "2026-10-25"
+ },
+ {
+  "id": "CWB-1140",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Laptop replacement, Leeds",
+  "text": "Battery fault on a laptop in Leeds. Replacement sent.",
+  "date": "2026-10-25"
+ },
+ {
+  "id": "CWB-1141",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "VPN drops in Pune",
+  "text": "VPN disconnects every 4 hours for users in Pune. Router replaced.",
+  "date": "2026-10-24"
+ },
+ {
+  "id": "CWB-1142",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Printer fault, Boston floor 5",
+  "text": "Printer is offline in Boston. Engineer booked.",
+  "date": "2026-10-26"
+ },
+ {
+  "id": "CWB-1143",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Business account opening takes days",
+  "text": "Account opening for a business customer in Dublin has waited 6 days for documents to be re-keyed.",
+  "date": "2026-10-27"
+ },
+ {
+  "id": "CWB-1144",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Font too small on card ledger screen",
+  "text": "Request from Risk Reporting to increase the font on the card ledger screen.",
+  "date": "2026-10-28"
+ },
+ {
+  "id": "CWB-1145",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Laptop replacement, Boston",
+  "text": "Battery fault on a laptop in Boston. Replacement sent.",
+  "date": "2026-10-28"
+ },
+ {
+  "id": "CWB-1146",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Risk Reporting still matching by hand",
+  "text": "Risk Reporting is tying out the treasury ledger line by line in Excel. It took 4 hours today for 292 rows.",
+  "date": "2026-10-30"
+ },
+ {
+  "id": "CWB-1147",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "New starter access, Leeds",
+  "text": "Please give a new starter in Leeds access to the loan system.",
+  "date": "2026-10-31"
+ },
+ {
+  "id": "CWB-1148",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Change report column order",
+  "text": "Card Ops would like the date column first in the securities ledger export.",
+  "date": "2026-11-03"
+ },
+ {
+  "id": "CWB-1149",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Printer fault, Boston floor 8",
+  "text": "Printer is offline in Boston. Engineer booked.",
+  "date": "2026-11-02"
+ },
+ {
+  "id": "CWB-1150",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Business account opening takes days",
+  "text": "Account opening for a business customer in Leeds has waited 2 days for documents to be re-keyed.",
+  "date": "2026-11-05"
+ },
+ {
+  "id": "CWB-1151",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Password reset for Risk Reporting",
+  "text": "User in Risk Reporting locked out after leave. Reset completed.",
+  "date": "2026-11-04"
+ },
+ {
+  "id": "CWB-1152",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Font too small on payments hub screen",
+  "text": "Request from Risk Reporting to increase the font on the payments hub screen.",
+  "date": "2026-11-03"
+ },
+ {
+  "id": "CWB-1153",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "466 unmatched breaks in card ledger",
+  "text": "There are 466 unmatched breaks left over from yesterday in the card ledger. Finance Ops has asked for extra people to clear them.",
+  "date": "2026-11-07"
+ },
+ {
+  "id": "CWB-1154",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Business account opening takes days",
+  "text": "Account opening for a business customer in Pune has waited 6 days for documents to be re-keyed.",
+  "date": "2026-11-08"
+ },
+ {
+  "id": "CWB-1155",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Update distribution list",
+  "text": "Remove 9 leavers from the Card Ops distribution list.",
+  "date": "2026-11-08"
+ },
+ {
+  "id": "CWB-1156",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Overnight batch overran",
+  "text": "The overnight batch for the GL finished 8 hours late. Restarted by the support team.",
+  "date": "2026-11-09"
+ },
+ {
+  "id": "CWB-1157",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "VPN drops in London",
+  "text": "VPN disconnects every 5 hours for users in London. Router replaced.",
+  "date": "2026-11-08"
+ },
+ {
+  "id": "CWB-1158",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "435 unmatched breaks in payments hub",
+  "text": "There are 435 unmatched breaks left over from yesterday in the payments hub. Card Ops has asked for extra people to clear them.",
+  "date": "2026-11-11"
+ },
+ {
+  "id": "CWB-1159",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Update distribution list",
+  "text": "Remove 2 leavers from the Finance Ops distribution list.",
+  "date": "2026-11-10"
+ },
+ {
+  "id": "CWB-1160",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Missing lineage for payments hub fields",
+  "text": "Audit asked where 327 fields come from. There is missing lineage between the payments hub and the report.",
+  "date": "2026-11-11"
+ },
+ {
+  "id": "CWB-1161",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "VPN drops in Pune",
+  "text": "VPN disconnects every 2 hours for users in Pune. Router replaced.",
+  "date": "2026-11-13"
+ },
+ {
+  "id": "CWB-1162",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Batch job retry needed",
+  "text": "One batch job feeding the securities ledger failed and passed on retry.",
+  "date": "2026-11-13"
+ },
+ {
+  "id": "CWB-1163",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Risk report shows inconsistent figures",
+  "text": "The weekly risk report has inconsistent figures against the securities ledger. There is no data owner to confirm the right number.",
+  "date": "2026-11-14"
+ },
+ {
+  "id": "CWB-1164",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Printer fault, Leeds floor 5",
+  "text": "Printer is offline in Leeds. Engineer booked.",
+  "date": "2026-11-15"
+ },
+ {
+  "id": "CWB-1165",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Month-end breaks queue growing",
+  "text": "The breaks queue for the card ledger stands at 344 and Branch Ops expects month-end to slip by 9 hours.",
+  "date": "2026-11-18"
+ },
+ {
+  "id": "CWB-1166",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Cloud bill above forecast",
+  "text": "This month's cloud bill is 261 percent of plan for the analytics account. No one can say which team caused it.",
+  "date": "2026-11-19"
+ },
+ {
+  "id": "CWB-1167",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "VPN drops in London",
+  "text": "VPN disconnects every 3 hours for users in London. Router replaced.",
+  "date": "2026-11-19"
+ },
+ {
+  "id": "CWB-1168",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Shared mailbox for Finance Ops",
+  "text": "Finance Ops needs a shared mailbox with 4 members.",
+  "date": "2026-11-21"
+ },
+ {
+  "id": "CWB-1169",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "New starter access, London",
+  "text": "Please give a new starter in London access to the securities ledger.",
+  "date": "2026-11-22"
+ },
+ {
+  "id": "CWB-1170",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Font too small on GL screen",
+  "text": "Request from Treasury Ops to increase the font on the GL screen.",
+  "date": "2026-11-23"
+ },
+ {
+  "id": "CWB-1171",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "New starter access, Dublin",
+  "text": "Please give a new starter in Dublin access to the securities ledger.",
+  "date": "2026-11-22"
+ },
+ {
+  "id": "CWB-1172",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Change report column order",
+  "text": "Risk Reporting would like the date column first in the treasury ledger export.",
+  "date": "2026-11-22"
+ },
+ {
+  "id": "CWB-1173",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Change report column order",
+  "text": "Risk Reporting would like the date column first in the GL export.",
+  "date": "2026-11-23"
+ },
+ {
+  "id": "CWB-1174",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Password reset for Finance Ops",
+  "text": "User in Finance Ops locked out after leave. Reset completed.",
+  "date": "2026-11-23"
+ },
+ {
+  "id": "CWB-1175",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Cloud bill above forecast",
+  "text": "This month's cloud bill is 469 percent of plan for the analytics account. No one can say which team caused it.",
+  "date": "2026-11-25"
+ },
+ {
+  "id": "CWB-1176",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Duplicate customer records in loan system",
+  "text": "207 duplicate customer records found in the loan system. Finance Ops cannot tell which one is correct.",
+  "date": "2026-11-28"
+ },
+ {
+  "id": "CWB-1177",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Password reset for Branch Ops",
+  "text": "User in Branch Ops locked out after leave. Reset completed.",
+  "date": "2026-11-27"
+ },
+ {
+  "id": "CWB-1178",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Month-end breaks queue growing",
+  "text": "The breaks queue for the treasury ledger stands at 249 and Card Ops expects month-end to slip by 5 hours.",
+  "date": "2026-11-29"
+ },
+ {
+  "id": "CWB-1179",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Laptop replacement, London",
+  "text": "Battery fault on a laptop in London. Replacement sent.",
+  "date": "2026-11-29"
+ },
+ {
+  "id": "CWB-1180",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Shared mailbox for Branch Ops",
+  "text": "Branch Ops needs a shared mailbox with 8 members.",
+  "date": "2026-12-02"
+ },
+ {
+  "id": "CWB-1181",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Nostro balances late again",
+  "text": "Nostro matching for the card ledger finished 4 hours late, so Risk Reporting missed the cut-off.",
+  "date": "2026-12-02"
+ },
+ {
+  "id": "CWB-1182",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Idle cluster left running in Boston",
+  "text": "An idle cluster in the Boston environment ran for 2 days with no jobs.",
+  "date": "2026-12-01"
+ },
+ {
+  "id": "CWB-1183",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Month-end breaks queue growing",
+  "text": "The breaks queue for the card ledger stands at 269 and Branch Ops expects month-end to slip by 4 hours.",
+  "date": "2026-12-01"
+ },
+ {
+  "id": "CWB-1184",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Change report column order",
+  "text": "Treasury Ops would like the date column first in the payments hub export.",
+  "date": "2026-12-04"
+ },
+ {
+  "id": "CWB-1185",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Update distribution list",
+  "text": "Remove 4 leavers from the Risk Reporting distribution list.",
+  "date": "2026-12-05"
+ },
+ {
+  "id": "CWB-1186",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "371 unmatched breaks in securities ledger",
+  "text": "There are 371 unmatched breaks left over from yesterday in the securities ledger. Risk Reporting has asked for extra people to clear them.",
+  "date": "2026-12-06"
+ },
+ {
+  "id": "CWB-1187",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Nostro balances late again",
+  "text": "Nostro matching for the card ledger finished 3 hours late, so Risk Reporting missed the cut-off.",
+  "date": "2026-12-05"
+ },
+ {
+  "id": "CWB-1188",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Business account opening takes days",
+  "text": "Account opening for a business customer in Pune has waited 6 days for documents to be re-keyed.",
+  "date": "2026-12-09"
+ },
+ {
+  "id": "CWB-1189",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "New starter access, Dublin",
+  "text": "Please give a new starter in Dublin access to the treasury ledger.",
+  "date": "2026-12-07"
+ },
+ {
+  "id": "CWB-1190",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Matching rules miss part payments",
+  "text": "Current matching rules do not handle part payments from the securities ledger. About 427 items a day go to manual review.",
+  "date": "2026-12-11"
+ },
+ {
+  "id": "CWB-1191",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "VPN drops in Dublin",
+  "text": "VPN disconnects every 5 hours for users in Dublin. Router replaced.",
+  "date": "2026-12-08"
+ },
+ {
+  "id": "CWB-1192",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Font too small on card ledger screen",
+  "text": "Request from Card Ops to increase the font on the card ledger screen.",
+  "date": "2026-12-12"
+ },
+ {
+  "id": "CWB-1193",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Matching rules miss part payments",
+  "text": "Current matching rules do not handle part payments from the loan system. About 425 items a day go to manual review.",
+  "date": "2026-12-12"
+ },
+ {
+  "id": "CWB-1194",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Font too small on securities ledger screen",
+  "text": "Request from Treasury Ops to increase the font on the securities ledger screen.",
+  "date": "2026-12-14"
+ },
+ {
+  "id": "CWB-1195",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Month-end breaks queue growing",
+  "text": "The breaks queue for the loan system stands at 439 and Card Ops expects month-end to slip by 7 hours.",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "CWB-1196",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Matching rules miss part payments",
+  "text": "Current matching rules do not handle part payments from the loan system. About 232 items a day go to manual review.",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "CWB-1197",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Update distribution list",
+  "text": "Remove 5 leavers from the Finance Ops distribution list.",
+  "date": "2026-12-14"
+ },
+ {
+  "id": "CWB-1198",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Update distribution list",
+  "text": "Remove 8 leavers from the Risk Reporting distribution list.",
+  "date": "2026-12-15"
+ },
+ {
+  "id": "CWB-1199",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Duplicate customer records in securities ledger",
+  "text": "367 duplicate customer records found in the securities ledger. Treasury Ops cannot tell which one is correct.",
+  "date": "2026-12-17"
+ },
+ {
+  "id": "CWB-1200",
+  "client": "calder-wren",
+  "kind": "ticket",
+  "title": "Overnight batch overran",
+  "text": "The overnight batch for the treasury ledger finished 2 hours late. Restarted by the support team.",
+  "date": "2026-12-20"
+ },
+ {
+  "id": "PCU-1001",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "KYC documents requested twice",
+  "text": "Dublin branch asked the customer for the same KYC documents twice because the first upload was not linked.",
+  "date": "2026-06-22"
+ },
+ {
+  "id": "PCU-1002",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Change report column order",
+  "text": "Branch Ops would like the date column first in the treasury ledger export.",
+  "date": "2026-06-26"
+ },
+ {
+  "id": "PCU-1003",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "VPN drops in London",
+  "text": "VPN disconnects every 7 hours for users in London. Router replaced.",
+  "date": "2026-07-01"
+ },
+ {
+  "id": "PCU-1004",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Identity check queue backed up",
+  "text": "The identity check queue holds 440 applications. London customers are calling for updates.",
+  "date": "2026-07-07"
+ },
+ {
+  "id": "PCU-1005",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Identity check queue backed up",
+  "text": "The identity check queue holds 155 applications. Boston customers are calling for updates.",
+  "date": "2026-07-10"
+ },
+ {
+  "id": "PCU-1006",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Business account opening takes days",
+  "text": "Account opening for a business customer in Leeds has waited 8 days for documents to be re-keyed.",
+  "date": "2026-07-15"
+ },
+ {
+  "id": "PCU-1007",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "New starter access, Pune",
+  "text": "Please give a new starter in Pune access to the securities ledger.",
+  "date": "2026-07-19"
+ },
+ {
+  "id": "PCU-1008",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Update distribution list",
+  "text": "Remove 3 leavers from the Branch Ops distribution list.",
+  "date": "2026-07-22"
+ },
+ {
+  "id": "PCU-1009",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Printer fault, Dublin floor 2",
+  "text": "Printer is offline in Dublin. Engineer booked.",
+  "date": "2026-07-26"
+ },
+ {
+  "id": "PCU-1010",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "VPN drops in Leeds",
+  "text": "VPN disconnects every 4 hours for users in Leeds. Router replaced.",
+  "date": "2026-08-03"
+ },
+ {
+  "id": "PCU-1011",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Duplicate customer records in treasury ledger",
+  "text": "358 duplicate customer records found in the treasury ledger. Branch Ops cannot tell which one is correct.",
+  "date": "2026-08-04"
+ },
+ {
+  "id": "PCU-1012",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "KYC documents requested twice",
+  "text": "London branch asked the customer for the same KYC documents twice because the first upload was not linked.",
+  "date": "2026-08-12"
+ },
+ {
+  "id": "PCU-1013",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Password reset for Finance Ops",
+  "text": "User in Finance Ops locked out after leave. Reset completed.",
+  "date": "2026-08-16"
+ },
+ {
+  "id": "PCU-1014",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Password reset for Branch Ops",
+  "text": "User in Branch Ops locked out after leave. Reset completed.",
+  "date": "2026-08-19"
+ },
+ {
+  "id": "PCU-1015",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Shared mailbox for Card Ops",
+  "text": "Card Ops needs a shared mailbox with 6 members.",
+  "date": "2026-08-23"
+ },
+ {
+  "id": "PCU-1016",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Risk report shows inconsistent figures",
+  "text": "The weekly risk report has inconsistent figures against the treasury ledger. There is no data owner to confirm the right number.",
+  "date": "2026-08-27"
+ },
+ {
+  "id": "PCU-1017",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Risk report shows inconsistent figures",
+  "text": "The weekly risk report has inconsistent figures against the treasury ledger. There is no data owner to confirm the right number.",
+  "date": "2026-08-31"
+ },
+ {
+  "id": "PCU-1018",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "New starter access, Pune",
+  "text": "Please give a new starter in Pune access to the treasury ledger.",
+  "date": "2026-09-08"
+ },
+ {
+  "id": "PCU-1019",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Business account opening takes days",
+  "text": "Account opening for a business customer in Dublin has waited 2 days for documents to be re-keyed.",
+  "date": "2026-09-10"
+ },
+ {
+  "id": "PCU-1020",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Overnight batch overran",
+  "text": "The overnight batch for the GL finished 2 hours late. Restarted by the support team.",
+  "date": "2026-09-14"
+ },
+ {
+  "id": "PCU-1021",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Overnight batch overran",
+  "text": "The overnight batch for the securities ledger finished 2 hours late. Restarted by the support team.",
+  "date": "2026-09-18"
+ },
+ {
+  "id": "PCU-1022",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "VPN drops in London",
+  "text": "VPN disconnects every 3 hours for users in London. Router replaced.",
+  "date": "2026-09-26"
+ },
+ {
+  "id": "PCU-1023",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Shared mailbox for Risk Reporting",
+  "text": "Risk Reporting needs a shared mailbox with 6 members.",
+  "date": "2026-09-29"
+ },
+ {
+  "id": "PCU-1024",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Business account opening takes days",
+  "text": "Account opening for a business customer in Pune has waited 8 days for documents to be re-keyed.",
+  "date": "2026-10-05"
+ },
+ {
+  "id": "PCU-1025",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Laptop replacement, London",
+  "text": "Battery fault on a laptop in London. Replacement sent.",
+  "date": "2026-10-06"
+ },
+ {
+  "id": "PCU-1026",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "KYC documents requested twice",
+  "text": "Dublin branch asked the customer for the same KYC documents twice because the first upload was not linked.",
+  "date": "2026-10-11"
+ },
+ {
+  "id": "PCU-1027",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Identity check queue backed up",
+  "text": "The identity check queue holds 212 applications. Dublin customers are calling for updates.",
+  "date": "2026-10-19"
+ },
+ {
+  "id": "PCU-1028",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Font too small on GL screen",
+  "text": "Request from Finance Ops to increase the font on the GL screen.",
+  "date": "2026-10-23"
+ },
+ {
+  "id": "PCU-1029",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "VPN drops in Pune",
+  "text": "VPN disconnects every 5 hours for users in Pune. Router replaced.",
+  "date": "2026-10-26"
+ },
+ {
+  "id": "PCU-1030",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Duplicate customer records in treasury ledger",
+  "text": "254 duplicate customer records found in the treasury ledger. Treasury Ops cannot tell which one is correct.",
+  "date": "2026-10-30"
+ },
+ {
+  "id": "PCU-1031",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Password reset for Finance Ops",
+  "text": "User in Finance Ops locked out after leave. Reset completed.",
+  "date": "2026-11-05"
+ },
+ {
+  "id": "PCU-1032",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Font too small on treasury ledger screen",
+  "text": "Request from Risk Reporting to increase the font on the treasury ledger screen.",
+  "date": "2026-11-10"
+ },
+ {
+  "id": "PCU-1033",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Shared mailbox for Card Ops",
+  "text": "Card Ops needs a shared mailbox with 4 members.",
+  "date": "2026-11-15"
+ },
+ {
+  "id": "PCU-1034",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Shared mailbox for Treasury Ops",
+  "text": "Treasury Ops needs a shared mailbox with 8 members.",
+  "date": "2026-11-16"
+ },
+ {
+  "id": "PCU-1035",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Batch job retry needed",
+  "text": "One batch job feeding the payments hub failed and passed on retry.",
+  "date": "2026-11-21"
+ },
+ {
+  "id": "PCU-1036",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Identity check queue backed up",
+  "text": "The identity check queue holds 411 applications. Leeds customers are calling for updates.",
+  "date": "2026-11-25"
+ },
+ {
+  "id": "PCU-1037",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Overnight batch overran",
+  "text": "The overnight batch for the loan system finished 5 hours late. Restarted by the support team.",
+  "date": "2026-11-30"
+ },
+ {
+  "id": "PCU-1038",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Change report column order",
+  "text": "Finance Ops would like the date column first in the securities ledger export.",
+  "date": "2026-12-06"
+ },
+ {
+  "id": "PCU-1039",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Password reset for Treasury Ops",
+  "text": "User in Treasury Ops locked out after leave. Reset completed.",
+  "date": "2026-12-08"
+ },
+ {
+  "id": "PCU-1040",
+  "client": "pellworth",
+  "kind": "ticket",
+  "title": "Shared mailbox for Finance Ops",
+  "text": "Finance Ops needs a shared mailbox with 9 members.",
+  "date": "2026-12-13"
+ },
+ {
+  "id": "CWB-STATUS-1",
+  "client": "calder-wren",
+  "kind": "status",
+  "title": "Status report, period 1",
+  "text": "Overall status is amber. Application support met its service levels.\nRisk: Finance is still running the reconciliation in spreadsheets and expects more manual work at quarter end.\nNext step: agree the support rota.",
+  "date": "2026-09-27"
+ },
+ {
+  "id": "CWB-STATUS-2",
+  "client": "calder-wren",
+  "kind": "status",
+  "title": "Status report, period 2",
+  "text": "Overall status is green. The test automation pack now covers payments.\nRisk: the regulatory return depends on figures that two teams calculate differently.\nNext step: confirm the release date.",
+  "date": "2026-10-25"
+ },
+ {
+  "id": "CWB-STATUS-3",
+  "client": "calder-wren",
+  "kind": "status",
+  "title": "Status report, period 3",
+  "text": "Overall status is amber.\nIssue: cloud spend on the analytics account passed its budget for the second month.\nIssue: duplicate customer records delayed the risk dashboard by a week.",
+  "date": "2026-11-22"
+ },
+ {
+  "id": "CWB-STATUS-4",
+  "client": "calder-wren",
+  "kind": "status",
+  "title": "Status report, period 4",
+  "text": "Overall status is amber. The data platform release went live.\nRisk: month-end reconciliation took four days against a target of two.\nNext step: plan the final quarter of the SOW.",
+  "date": "2026-12-13"
+ },
+ {
+  "id": "CWB-NOTE-5",
+  "client": "calder-wren",
+  "kind": "note",
+  "title": "Meeting note: finance operations review",
+  "text": "Attendees: Helena Marsh, Incedo delivery lead.\nHelena said the team cannot keep adding people to clear reconciliation breaks every month.\nShe asked what other banks of this size do.\nAction: delivery lead to share options.",
+  "date": "2026-11-10"
+ },
+ {
+  "id": "CWB-NOTE-6",
+  "client": "calder-wren",
+  "kind": "note",
+  "title": "Meeting note: data steering group",
+  "text": "Attendees: Tomas Reyl, Incedo data lead.\nTomas said there is no data owner for half of the fields in the risk report.\nThe audit committee wants a plan by next quarter.\nAction: none recorded.",
+  "date": "2026-11-29"
+ },
+ {
+  "id": "CWB-NOTE-7",
+  "client": "calder-wren",
+  "kind": "note",
+  "title": "Meeting note: digital channels catch-up",
+  "text": "Attendees: Priya Lindqvist, Incedo account lead.\nPriya said business customers give up during onboarding because it takes nine days.\nA budget round for digital projects opens next month.",
+  "date": "2026-12-08"
+ },
+ {
+  "id": "CWB-NEWS-8",
+  "client": "calder-wren",
+  "kind": "news",
+  "title": "Calder & Wren Bank sets target for small business growth",
+  "text": "Synthetic news item. The bank plans to double its small business customers in two years and said faster account opening is a priority.",
+  "date": "2026-12-02"
+ },
+ {
+  "id": "CWB-NEWS-9",
+  "client": "calder-wren",
+  "kind": "news",
+  "title": "Calder & Wren Bank opens a Leeds office",
+  "text": "Synthetic news item. The bank opened a new office in Leeds for its support teams.",
+  "date": "2026-10-31"
+ }
+]

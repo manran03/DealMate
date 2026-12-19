@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Deals{% endblock %}
+{% block main %}
+<div class="head"><div><h1>Deals</h1><p class="soft">Change the stage or next step, then save. Values are synthetic.</p></div></div>
+<div class="board">{% for s in stages %}<section><h2>{{ s }} <span class="soft num">{{ columns[s] | length }}</span></h2>
+{% for d in columns[s] %}<form class="deal" method="post" action="/deals/{{ d.deal.id }}">
+<a href="{{ '/leads/' if d.is_lead else '/accounts/' }}{{ d.target_id }}"><b>{{ d.target }}</b></a><div>{{ d.offering }}</div><div class="soft small">{{ d.deal.value | money }}, {{ d.owner }}</div>
+<select name="stage" aria-label="Stage for {{ d.target }}">{% for x in stages %}<option {% if x == s %}selected{% endif %}>{{ x }}</option>{% endfor %}</select>
+<input name="next_step" maxlength="120" aria-label="Next step for {{ d.target }}" placeholder="Next step" value="{{ d.deal.next_step or '' }}">
+<button class="btn light">Save</button></form>{% else %}<p class="soft small">No deals</p>{% endfor %}</section>{% endfor %}</div>
+{% endblock %}

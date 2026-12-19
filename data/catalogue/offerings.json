@@ -1,0 +1,12 @@
+[
+ {"id":"recon-auto","name":"Reconciliation Automation","summary":"Automated matching and exception handling for cash, card and securities breaks.","solves":["reconciliation","payments_delay"],"value":420000,"buyer_role":"Head of Finance Operations"},
+ {"id":"data-gov","name":"Data Governance and Quality","summary":"Ownership, lineage and quality rules for the data behind risk and regulatory reports.","solves":["data_quality","reg_reporting"],"value":380000,"buyer_role":"Chief Data Officer"},
+ {"id":"digital-onb","name":"Digital Onboarding","summary":"Guided account opening with automated identity checks and document capture.","solves":["onboarding"],"value":350000,"buyer_role":"Head of Digital Channels"},
+ {"id":"finops","name":"Cloud Cost Optimisation","summary":"Spend visibility, right-sizing and budget controls across cloud accounts.","solves":["cloud_cost"],"value":180000,"buyer_role":"Head of Infrastructure"},
+ {"id":"data-platform","name":"Data Platform Modernisation","summary":"A governed cloud data platform replacing separate warehouses and fragile pipelines.","solves":["data_silos","batch_failures"],"value":650000,"buyer_role":"Chief Data Officer"},
+ {"id":"core-mod","name":"Core Systems Modernisation","summary":"Phased move from ageing core systems to service-based platforms.","solves":["legacy_core","release_delays"],"value":900000,"buyer_role":"Chief Information Officer"},
+ {"id":"qa-auto","name":"Test Automation","summary":"Automated regression packs built into the release pipeline.","solves":["test_regressions"],"value":220000,"buyer_role":"Head of Engineering"},
+ {"id":"cx-ai","name":"AI for Customer Service","summary":"Agent assist, self-service and early warning of customers likely to leave.","solves":["contact_centre","customer_churn"],"value":310000,"buyer_role":"Head of Customer Service"},
+ {"id":"fraud-ai","name":"Fraud and Model Governance","summary":"Alert prioritisation with monitoring and documentation for every model.","solves":["fraud_alerts","model_governance"],"value":460000,"buyer_role":"Head of Financial Crime"},
+ {"id":"managed-apps","name":"Application Managed Services","summary":"Round-the-clock support and monitoring for business applications.","solves":["batch_failures"],"value":300000,"buyer_role":"Head of IT Operations"}
+]

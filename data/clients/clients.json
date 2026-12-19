@@ -1,0 +1,181 @@
+[
+ {
+  "id": "calder-wren",
+  "name": "Calder & Wren Bank",
+  "industry": "Banking",
+  "bought": [
+   "managed-apps",
+   "qa-auto",
+   "data-platform"
+  ],
+  "health": "Amber",
+  "sow_id": "SOW-calder-wren",
+  "sow_end": "2027-02-28"
+ },
+ {
+  "id": "pellworth",
+  "name": "Pellworth Credit Union",
+  "industry": "Banking",
+  "bought": [
+   "managed-apps",
+   "recon-auto"
+  ],
+  "health": "Green",
+  "sow_id": "SOW-pellworth",
+  "sow_end": "2027-05-19"
+ },
+ {
+  "id": "marlowe",
+  "name": "Marlowe Savings Bank",
+  "industry": "Banking",
+  "bought": [
+   "recon-auto",
+   "qa-auto"
+  ],
+  "health": "Green",
+  "sow_id": "SOW-marlowe",
+  "sow_end": "2027-07-18"
+ },
+ {
+  "id": "tarnbrook",
+  "name": "Tarnbrook Bancorp",
+  "industry": "Banking",
+  "bought": [
+   "recon-auto",
+   "data-gov"
+  ],
+  "health": "Green",
+  "sow_id": "SOW-tarnbrook",
+  "sow_end": "2027-11-05"
+ },
+ {
+  "id": "osterley",
+  "name": "Osterley Commercial Bank",
+  "industry": "Banking",
+  "bought": [
+   "recon-auto",
+   "data-gov",
+   "core-mod"
+  ],
+  "health": "Amber",
+  "sow_id": "SOW-osterley",
+  "sow_end": "2027-02-03"
+ },
+ {
+  "id": "quillfeather",
+  "name": "Quillfeather Bank",
+  "industry": "Banking",
+  "bought": [
+   "data-gov",
+   "finops"
+  ],
+  "health": "Green",
+  "sow_id": "SOW-quillfeather",
+  "sow_end": "2028-01-24"
+ },
+ {
+  "id": "redmarsh",
+  "name": "Redmarsh Lending",
+  "industry": "Banking",
+  "bought": [
+   "digital-onb",
+   "managed-apps"
+  ],
+  "health": "Green",
+  "sow_id": "SOW-redmarsh",
+  "sow_end": "2027-04-29"
+ },
+ {
+  "id": "bexcombe",
+  "name": "Bexcombe Insurance",
+  "industry": "Insurance",
+  "bought": [
+   "digital-onb",
+   "cx-ai"
+  ],
+  "health": "Green",
+  "sow_id": "SOW-bexcombe",
+  "sow_end": "2027-03-25"
+ },
+ {
+  "id": "harrowgild",
+  "name": "Harrowgild Mutual",
+  "industry": "Insurance",
+  "bought": [
+   "data-platform"
+  ],
+  "health": "Amber",
+  "sow_id": "SOW-harrowgild",
+  "sow_end": "2027-09-06"
+ },
+ {
+  "id": "lindenmoor",
+  "name": "Lindenmoor Life",
+  "industry": "Insurance",
+  "bought": [
+   "qa-auto",
+   "cx-ai"
+  ],
+  "health": "Green",
+  "sow_id": "SOW-lindenmoor",
+  "sow_end": "2027-06-18"
+ },
+ {
+  "id": "stavely",
+  "name": "Stavely Wealth Partners",
+  "industry": "Wealth management",
+  "bought": [
+   "data-platform",
+   "finops"
+  ],
+  "health": "Green",
+  "sow_id": "SOW-stavely",
+  "sow_end": "2027-04-09"
+ },
+ {
+  "id": "crestfallow",
+  "name": "Crestfallow Advisers",
+  "industry": "Wealth management",
+  "bought": [
+   "managed-apps"
+  ],
+  "health": "Green",
+  "sow_id": "SOW-crestfallow",
+  "sow_end": "2027-10-16"
+ },
+ {
+  "id": "ironvale",
+  "name": "Ironvale Asset Management",
+  "industry": "Wealth management",
+  "bought": [
+   "data-gov"
+  ],
+  "health": "Red",
+  "sow_id": "SOW-ironvale",
+  "sow_end": "2027-03-05"
+ },
+ {
+  "id": "paxford",
+  "name": "Paxford Payments",
+  "industry": "Payments",
+  "bought": [
+   "fraud-ai",
+   "managed-apps"
+  ],
+  "health": "Green",
+  "sow_id": "SOW-paxford",
+  "sow_end": "2027-07-28"
+ },
+ {
+  "id": "wexmoor",
+  "name": "Wexmoor Card Services",
+  "industry": "Payments",
+  "bought": [
+   "fraud-ai",
+   "qa-auto"
+  ],
+  "health": "Amber",
+  "sow_id": "SOW-wexmoor",
+  "sow_end": "2027-02-18"
+ }
+]

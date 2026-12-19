@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}{{ a.name }}{% endblock %}
+{% block main %}
+<div class="head"><div><h1>{{ a.name }}</h1><p class="soft">{{ a.industry }}. SOW ends {{ a.sow_end | nice_date }}.</p></div><span class="tag {{ a.health }}">Health: {{ a.health }}</span></div>
+<div class="cols"><div>
+  <section class="card"><h2>Opportunities</h2><ul class="rows">
+  {% for o in opps %}<li><div><a href="/accounts/{{ a.id }}/opportunities/{{ o.offering.id }}"><b>{{ o.offering.name }}</b></a><div class="soft small">{{ o.pain }}, shown by {{ o.counts | counts }}</div></div><span class="mark num">{{ o.score }}</span></li>
+  {% else %}<li class="soft">No evidence-backed opportunities for this client.</li>{% endfor %}</ul></section>
+  <section class="card"><h2>What they buy, and the gaps</h2><div class="space">
+  {% for s in space %}<div class="{{ 'has' if s.bought }}"><b>{{ s.name }}</b><span>{{ "Bought" if s.bought else "Not bought" }}</span></div>{% endfor %}</div></section>
+  <section class="card"><h2>Records</h2>
+  {% if sources %}<details><summary>{{ sources | length }} tickets, reports, notes and news items</summary>
+  {% for s in sources %}<details><summary><b>{{ s.s.id }}</b> {{ s.s.title }} <span class="soft small">{{ s.s.date | nice_date }}</span>{% for p in s.s.pains %} <span class="tag Amber">{{ p }}</span>{% endfor %}</summary><div class="full">{{ s.s.text }}</div></details>{% endfor %}</details>
+  {% else %}<p class="soft">No delivery records are loaded for this client.</p>{% endif %}</section>
+</div><div>
+  <section class="card"><h2>Contacts</h2><ul class="rows">
+  {% for p in a.people %}<li><div><b>{{ p.name }}</b><div class="soft small">{{ p.role }}<br>{{ p.email }}</div></div></li>{% else %}<li class="soft">No contacts recorded.</li>{% endfor %}</ul></section>
+  <section class="card"><h2>Deals</h2><ul class="rows">
+  {% for d in deals %}<li><div><b>{{ d.offering }}</b><div class="soft small">{{ d.deal.value | money }}. Next: {{ d.deal.next_step or "not set" }}</div></div><span class="tag {{ d.deal.stage }}">{{ d.deal.stage }}</span></li>{% else %}<li class="soft">No deals yet.</li>{% endfor %}</ul></section>
+  <section class="card"><h2>Activity</h2><ul class="rows">
+  {% for x in activity %}<li><div>{{ x.text }}<div class="soft small">{{ x.by }}, {{ x.at | nice_time }}</div></div></li>{% else %}<li class="soft">No activity yet.</li>{% endfor %}</ul></section>
+</div></div>
+{% endblock %}

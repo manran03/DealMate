@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% import "_parts.html" as parts %}{% block title %}{{ o.offering.name }}{% endblock %}
+{% block main %}
+<div class="head"><div><p class="label"><a href="/accounts/{{ a.id }}">{{ a.name }}</a></p><h1>{{ o.offering.name }}</h1>
+<p>{{ o.counts | counts }} point to {{ o.pain | lower }}. {{ a.name }} has not bought this offering{% if o.sow_days and o.sow_days > 0 %}, and its SOW ends in {{ o.sow_days }} days{% endif %}.</p></div>
+<div class="score"><b class="num">{{ o.score }}</b><span class="soft small">out of 100</span></div></div>
+<section class="card"><h2>Why DealMate suggests this</h2>{{ parts.path_svg(path, "Client records") }}</section>
+<div class="cols"><div>
+  {{ parts.message(kind, target, o.offering.id, draft, error, typed) }}
+  <section class="card" id="evidence"><h2>Evidence: {{ o.evidence | length }} records</h2>
+  {% for e in o.evidence %}<details id="src-{{ e.id }}"><summary><b>{{ e.id }}</b> {{ e.title }} <span class="soft small">{{ e.date | nice_date }}</span></summary>
+  <blockquote>{{ e.quote }}</blockquote><div class="full">{{ e.text }}</div></details>{% endfor %}</section>
+</div><div>
+  <section class="card"><h2>Who to contact</h2>
+  {% if o.contact %}<h3>{{ o.contact.name }}</h3><p>{{ o.contact.role }}<br><span class="soft">{{ o.contact.email }}</span></p><p class="soft small">Responsible for this area at {{ a.name }}.</p>
+  {% else %}<p class="soft">No one at this client is recorded as responsible for this problem. Ask your delivery lead.</p>{% endif %}</section>
+  <section class="card"><h2>How the score is made</h2>
+  {{ parts.bar("Signal strength", o.signal, "How many records, how detailed and how recent") }}
+  {{ parts.bar("Fit", o.fit, (o.peers.bought ~ " of " ~ o.peers.total ~ " similar clients bought this") if o.peers else ("A case study covers this problem" if o.case else "No case study yet")) }}
+  {{ parts.bar("Timing", o.timing, "SOW ends " ~ (o.sow_end | nice_date)) }}
+  <p class="soft small">The score is the three parts multiplied.</p></section>
+  <section class="card"><h2>Case study</h2>{% if o.case %}<h3>{{ o.case.title }}</h3><p class="soft">{{ o.case.summary }}</p>{% else %}<p class="soft">None covers this problem yet.</p>{% endif %}</section>
+</div></div>
+{% endblock %}

@@ -1,0 +1,6 @@
+[
+ {"id":"cs-recon","title":"Regional bank automates daily reconciliation","industry":"Banking","offering":"recon-auto","addresses":["reconciliation"],"summary":"Illustrative: matching rules and exception queues replaced spreadsheet checks for a regional bank."},
+ {"id":"cs-gov","title":"Lender builds trusted regulatory data","industry":"Banking","offering":"data-gov","addresses":["data_quality","reg_reporting"],"summary":"Illustrative: data owners, lineage and quality rules were set up for a lender's regulatory reports."},
+ {"id":"cs-onb","title":"Insurer shortens digital onboarding","industry":"Insurance","offering":"digital-onb","addresses":["onboarding"],"summary":"Illustrative: an insurer moved identity checks and document capture online."},
+ {"id":"cs-data","title":"Wealth manager unifies its data","industry":"Wealth management","offering":"data-platform","addresses":["data_silos","batch_failures"],"summary":"Illustrative: separate warehouses were combined into one governed platform."}
+]

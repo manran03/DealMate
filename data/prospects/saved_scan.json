@@ -1,0 +1,95 @@
+{
+ "at": "2026-12-20T01:38:59",
+ "live": true,
+ "sources": [
+  {
+   "name": "SEC EDGAR",
+   "status": "ok",
+   "note": "62 items"
+  },
+  {
+   "name": "GDELT",
+   "status": "failed",
+   "note": "No usable answer (HTTP 429)"
+  },
+  {
+   "name": "Web search",
+   "status": "skipped",
+   "note": "TAVILY_API_KEY is not set"
+  }
+ ],
+ "prospects": [
+  {
+   "id": "richmond-mutual-bancorporation-inc",
+   "name": "Richmond Mutual Bancorporation, Inc",
+   "industry": "Banking",
+   "signals": [
+    {
+     "pain": "legacy_core",
+     "type": "programme",
+     "quote": "The quarter also included $3.0 million in nonrecurring merger-related expenses, consisting primarily of software and core conversion expenses.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1767837/000162828026068629/rmbi-20260930x8kex_991.htm",
+     "date": "2026-10-30",
+     "title": "Richmond Mutual Bancorporation, Inc 8-K filing mentioning core conversion",
+     "source": "SEC EDGAR",
+     "method": "rules"
+    }
+   ],
+   "contacts": []
+  },
+  {
+   "id": "bankwell-financial-group-inc",
+   "name": "Bankwell Financial Group, Inc",
+   "industry": "Banking",
+   "signals": [
+    {
+     "pain": "legacy_core",
+     "type": "programme",
+     "quote": "The Company’s reported results include $3.0 million of non-interest expense attributed to core conversion costs incurred during the third quarter of 2026.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1505732/000162828026068043/ex991q32026earningsrelease.htm",
+     "date": "2026-10-29",
+     "title": "Bankwell Financial Group, Inc 8-K filing mentioning core conversion",
+     "source": "SEC EDGAR",
+     "method": "rules"
+    }
+   ],
+   "contacts": []
+  },
+  {
+   "id": "provident-financial-services-inc",
+   "name": "Provident Financial Services Inc",
+   "industry": "Banking",
+   "signals": [
+    {
+     "pain": "legacy_core",
+     "type": "programme",
+     "quote": "Results for the quarter were impacted by a $17.5 million one-time loss on extinguishment of debt due to the accelerated amortization of purchase accounting adjustments, core conversion related costs of $3.7 million and $465,000 of branch restructuring expenses.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1178970/000162828026068115/a093026earningsrelease.htm",
+     "date": "2026-10-29",
+     "title": "Provident Financial Services Inc 8-K filing mentioning core conversion",
+     "source": "SEC EDGAR",
+     "method": "rules"
+    }
+   ],
+   "contacts": []
+  },
+  {
+   "id": "first-guaranty-bancshares-inc",
+   "name": "First Guaranty Bancshares, Inc",
+   "industry": "Banking",
+   "signals": [
+    {
+     "pain": "reg_reporting",
+     "type": "regulatory",
+     "quote": "Third quarter 2026 results were impacted by the sale of First Guaranty Bank's Texas operations and the Bank's strategic changes undertaken in response to the issuance of a Consent Order by the FDIC and OFI (the \"Consent Order\"), effective August 7, 2026, as previously discussed in the Current Report on Form 8-K dated August 7, 2026.",
+     "url": "https://www.sec.gov/Archives/edgar/data/1408534/000140853426000079/fgbi-ex991earningspressrel.htm",
+     "date": "2026-10-27",
+     "title": "First Guaranty Bancshares, Inc 8-K filing mentioning consent order",
+     "source": "SEC EDGAR",
+     "method": "rules"
+    }
+   ],
+   "contacts": []
+  }
+ ]
+}

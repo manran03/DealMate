@@ -1,0 +1,42 @@
+{% macro path_svg(p, first) %}
+<div class="scroll"><svg class="path" viewBox="0 0 1120 {{ p.height + 28 }}" role="img" aria-label="Evidence path: {{ first }}, then {{ p.pain }}, then {{ p.offering }}{% if p.case %}, then {{ p.case }}{% endif %}">
+  <text x="0" y="14">{{ first }}</text><text x="375" y="14">Problem</text><text x="640" y="14">Incedo offering</text><text x="905" y="14">Case study</text>
+  <g transform="translate(0 28)">
+  {% for n in p.left %}<path class="link" d="M270 {{ n.y + 24 }} C325 {{ n.y + 24 }} 320 {{ p.mid }} 375 {{ p.mid }}"/>{% endfor %}
+  <path class="link" d="M585 {{ p.mid }} H640"/>{% if p.case %}<path class="link" d="M850 {{ p.mid }} H905"/>{% endif %}
+  {% for n in p.left %}<foreignObject x="0" y="{{ n.y }}" width="270" height="48"><a class="box" href="{{ n.href }}" title="{{ n.sub }}"><b>{{ n.label }}</b><span>{{ n.sub }}</span></a></foreignObject>{% endfor %}
+  <foreignObject x="375" y="{{ p.mid - 50 }}" width="210" height="100"><div class="box big pain"><b>{{ p.pain }}</b><span>Found in the sources</span></div></foreignObject>
+  <foreignObject x="640" y="{{ p.mid - 50 }}" width="210" height="100"><div class="box big offer"><b>{{ p.offering }}</b><span>Solves this problem</span></div></foreignObject>
+  <foreignObject x="905" y="{{ p.mid - 50 }}" width="210" height="100"><div class="box big {{ 'case' if p.case }}"><b>{{ p.case or "No case study yet" }}</b><span>{{ "Proof it works" if p.case else "None covers this problem" }}</span></div></foreignObject>
+  </g>
+</svg></div>
+{% endmacro %}
+
+{% macro bar(name, value, why) %}
+<div class="bar"><div><span>{{ name }}</span><b class="num">{{ (value * 100) | round | int }}%</b></div>
+<div class="track"><i style="width:{{ value * 100 }}%"></i></div><span class="soft small">{{ why }}</span></div>
+{% endmacro %}
+
+{% macro message(kind, target, offering, draft, error, typed, email) %}
+<section class="card" id="message">
+  <h2>Email draft {% if draft %}<span class="tag {{ draft.status }}">{{ draft.status | capitalize }}</span>{% endif %}</h2>
+  {% set url = "/drafts/" ~ kind ~ "/" ~ target ~ "/" ~ offering %}
+  {% if error %}<p class="note bad" role="alert">{{ error }}</p>{% endif %}
+  {% if not draft %}
+    <p class="soft">DealMate writes a first version from the evidence on this page. You edit and approve it. Nothing is sent.</p>
+    <form method="post" action="{{ url }}/prepare"><button class="btn" data-busy="Writing...">Prepare email draft</button></form>
+  {% elif draft.status == "approved" and not error %}
+    <p><b>{{ draft.subject }}</b></p><div class="message" id="approved-text">{{ draft.body }}</div>
+    <div class="actions"><button class="btn" type="button" data-copy="approved-text">Copy</button>
+    <a class="btn light" href="mailto:{{ draft.recipient }}?subject={{ draft.subject | q }}&body={{ draft.body | q }}">Open in mail app</a></div>
+  {% else %}
+    <h3>Talking points</h3><ul>{% for t in draft.points %}<li>{{ t }}</li>{% endfor %}</ul>
+    <form method="post" action="{{ url }}">
+      <label for="subject">Subject</label><input id="subject" name="subject" maxlength="200" required value="{{ (typed or draft).subject }}">
+      <label for="body">Message</label><textarea id="body" name="body" maxlength="5000" required>{{ (typed or draft).body }}</textarea>
+      <div class="actions"><button class="btn" name="action" value="approve">Approve and add to deals</button>
+      <button class="btn light" name="action" value="save">Save draft</button><button class="btn light" name="action" value="reject">Reject</button></div>
+    </form>
+  {% endif %}
+</section>
+{% endmacro %}

@@ -1,0 +1,122 @@
+[
+ {
+  "id": "deal-01",
+  "owner": "asha",
+  "client": "marlowe",
+  "offering": "data-gov",
+  "stage": "Proposal",
+  "next_step": "Send revised scope",
+  "value": 330000,
+  "updated": "2026-11-25"
+ },
+ {
+  "id": "deal-02",
+  "owner": "asha",
+  "client": "redmarsh",
+  "offering": "recon-auto",
+  "stage": "Meeting",
+  "next_step": "Demo on Thursday",
+  "value": 455000,
+  "updated": "2026-12-12"
+ },
+ {
+  "id": "deal-03",
+  "owner": "asha",
+  "client": "bexcombe",
+  "offering": "data-platform",
+  "stage": "Contacted",
+  "next_step": "Follow up call",
+  "value": 600000,
+  "updated": "2026-12-18"
+ },
+ {
+  "id": "deal-04",
+  "owner": "asha",
+  "client": "stavely",
+  "offering": "cx-ai",
+  "stage": "New",
+  "next_step": "Find a sponsor",
+  "value": 330000,
+  "updated": "2026-12-05"
+ },
+ {
+  "id": "deal-05",
+  "owner": "asha",
+  "client": "wexmoor",
+  "offering": "finops",
+  "stage": "Proposal",
+  "next_step": "Agree price",
+  "value": 195000,
+  "updated": "2026-12-11"
+ },
+ {
+  "id": "deal-06",
+  "owner": "asha",
+  "client": "bexcombe",
+  "offering": "qa-auto",
+  "stage": "Lost",
+  "next_step": "Revisit next year",
+  "value": 225000,
+  "updated": "2026-12-19"
+ },
+ {
+  "id": "deal-07",
+  "owner": "daniel",
+  "client": "tarnbrook",
+  "offering": "digital-onb",
+  "stage": "Meeting",
+  "next_step": "Workshop with operations",
+  "value": 390000,
+  "updated": "2026-12-05"
+ },
+ {
+  "id": "deal-08",
+  "owner": "daniel",
+  "client": "osterley",
+  "offering": "finops",
+  "stage": "Contacted",
+  "next_step": "Waiting for reply",
+  "value": 180000,
+  "updated": "2026-12-02"
+ },
+ {
+  "id": "deal-09",
+  "owner": "daniel",
+  "client": "harrowgild",
+  "offering": "cx-ai",
+  "stage": "Proposal",
+  "next_step": "Legal review",
+  "value": 345000,
+  "updated": "2026-11-25"
+ },
+ {
+  "id": "deal-10",
+  "owner": "daniel",
+  "client": "ironvale",
+  "offering": "data-platform",
+  "stage": "New",
+  "next_step": "Book first call",
+  "value": 535000,
+  "updated": "2026-12-07"
+ },
+ {
+  "id": "deal-11",
+  "owner": "daniel",
+  "client": "paxford",
+  "offering": "qa-auto",
+  "stage": "Meeting",
+  "next_step": "Share plan",
+  "value": 225000,
+  "updated": "2026-12-11"
+ },
+ {
+  "id": "deal-12",
+  "owner": "daniel",
+  "client": "pellworth",
+  "offering": "finops",
+  "stage": "Lost",
+  "next_step": "No budget",
+  "value": 205000,
+  "updated": "2026-12-03"
+ }
+]

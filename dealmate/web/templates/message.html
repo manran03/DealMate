@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}{{ title }}{% endblock %}
+{% macro body() %}<h1>{{ title }}</h1><p>{{ text }}</p><a class="btn" href="/">Go to home</a>{% endmacro %}
+{% block main %}<div class="card">{{ body() }}</div>{% endblock %}
+{% block public %}<div class="login"><div class="card">{{ body() }}</div></div>{% endblock %}

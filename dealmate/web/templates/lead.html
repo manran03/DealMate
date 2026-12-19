@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% import "_parts.html" as parts %}{% block title %}{{ p.name }}{% endblock %}
+{% block main %}
+<div class="head"><div><p class="label"><a href="/leads">Leads</a></p><h1>{{ p.name }}</h1><p>{{ m.pain }}. Lead with {{ m.offering.name }}.</p></div>
+<div class="score"><b class="num">{{ p.score }}</b><span class="soft small">out of 100</span></div></div>
+<section class="card"><h2>Why DealMate suggests this</h2>{{ parts.path_svg(path, "Public signals") }}</section>
+<div class="cols"><div>
+  {% if mine %}{{ parts.message(kind, target, m.offering.id, draft, error, typed) }}
+  {% else %}<section class="card"><h2>Email draft</h2>{% if p.claimed %}<p class="soft">{{ p.claimed.name }} is working on this lead.</p>{% else %}<p class="soft">Claim this lead to prepare a message.</p><form method="post" action="/leads/{{ p.id }}/claim"><button class="btn">Claim lead</button></form>{% endif %}</section>{% endif %}
+  <section class="card"><h2>Signals</h2>
+  {% for s in m.signals %}<details id="sig-{{ loop.index }}" open><summary><b>{{ s.type | capitalize }}</b> {{ s.title }}</summary><blockquote>{{ s.quote }}</blockquote><a class="small" href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.source }}, {{ s.date | nice_date }}</a></details>{% endfor %}</section>
+  {% if p.matches | length > 1 %}<section class="card"><h2>Other matches</h2><ul class="rows">{% for x in p.matches[1:] %}<li><div><b>{{ x.offering.name }}</b><div class="soft small">{{ x.pain }}: "{{ x.signals[0].quote }}" <a href="{{ x.signals[0].url }}" target="_blank" rel="noopener noreferrer">Source</a></div></div><span class="mark num">{{ x.score }}</span></li>{% endfor %}</ul></section>{% endif %}
+</div><div>
+  <section class="card"><h2>Who to contact</h2>
+  {% for k in p.contacts %}<h3>{{ k.name }}</h3><p>{{ k.role }}<br><a class="small" href="{{ k.url }}" target="_blank" rel="noopener noreferrer">Named in this source</a></p>
+  {% else %}<h3>Look for the {{ m.offering.buyer_role }}</h3><p class="soft">No public source in this scan names a person for this role.</p>{% endfor %}
+  <p class="soft small">DealMate does not guess email addresses.</p></section>
+  <section class="card"><h2>How the score is made</h2>
+  {{ parts.bar("Signal strength", m.strength, "Type and number of signals") }}
+  {{ parts.bar("Recency", m.recency, "Newest signal: " ~ (m.signals[0].date | nice_date)) }}
+  {{ parts.bar("Likeness to past wins", m.similarity, m.wins ~ " case stud" ~ ("y" if m.wins == 1 else "ies") ~ " for this problem") }}</section>
+  {% if m.case %}<section class="card"><h2>Case study</h2><h3>{{ m.case.title }}</h3><p class="soft">{{ m.case.summary }}</p></section>{% endif %}
+</div></div>
+{% endblock %}

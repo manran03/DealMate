@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Log in{% endblock %}
+{% block public %}
+<div class="login"><form class="card" method="post" action="/login">
+  <h1>DealMate</h1>
+  <p class="soft">Find the next deal in the data Incedo already has.</p>
+  {% if error %}<p class="note bad" role="alert">{{ error }}</p>{% endif %}
+  <label for="u">User name</label><input id="u" name="username" autocomplete="username" required autofocus>
+  <label for="p">Password</label><input id="p" name="password" type="password" autocomplete="current-password" required>
+  <button class="btn">Log in</button>
+</form></div>
+{% endblock %}

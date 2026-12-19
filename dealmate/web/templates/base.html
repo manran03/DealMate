@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="htmx-config" content='{"includeIndicatorStyles": false, "allowEval": false}'>
+  <title>{% block title %}Home{% endblock %} | DealMate</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="icon" href="/static/icon.svg">
+  <script src="/static/htmx.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+{% if user %}
+<div class="shell">
+  <aside class="side">
+    <a class="logo" href="/">DealMate</a>
+    {% set here = request.url.path %}
+    <nav aria-label="Main">
+      <a href="/" {% if here == "/" %}aria-current="page"{% endif %}>Home</a>
+      {% for url, name in [("/accounts", "My accounts"), ("/leads", "Leads"), ("/deals", "Deals"), ("/drafts", "Drafts")] %}
+      <a href="{{ url }}" {% if here.startswith(url) %}aria-current="page"{% endif %}>{{ name }}</a>
+      {% endfor %}
+    </nav>
+    <div class="who"><b>{{ user.name }}</b>{{ user.role }}
+      <form method="post" action="/logout"><button>Log out</button></form>
+      <p class="soft" style="margin:10px 0 0;color:#8fa7ac">Client data is synthetic.<br>{{ "AI model connected." if llm_on else "No AI model: keyword rules and text templates in use." }}</p>
+    </div>
+  </aside>
+  <main>
+    {% if offline %}<p class="note warn">The database is offline. You are viewing saved, read-only results.</p>{% endif %}
+    {% if notice %}<p class="note" role="status">{{ notices[notice] }}</p>{% endif %}
+    {% block main %}{% endblock %}
+  </main>
+</div>
+{% else %}{% block public %}{% endblock %}{% endif %}
+</body>
+</html>

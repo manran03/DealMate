@@ -1,0 +1,17 @@
+[
+ {"id":"reconciliation","name":"Slow reconciliation","keywords":["reconcil","unmatched break","breaks queue","nostro","matching rules"]},
+ {"id":"reg_reporting","name":"Regulatory reporting risk","keywords":["regulatory report","regulatory return","consent order","enforcement action","call report","compliance program"]},
+ {"id":"onboarding","name":"Slow customer onboarding","keywords":["onboarding","kyc","account opening","identity check"]},
+ {"id":"cloud_cost","name":"Rising cloud cost","keywords":["cloud bill","cloud spend","cloud cost","idle cluster","over budget on cloud"]},
+ {"id":"data_quality","name":"Poor data quality","keywords":["data quality","duplicate customer","missing lineage","wrong values","no data owner","inconsistent figures"]},
+ {"id":"batch_failures","name":"Batch failures","keywords":["batch job","overnight batch","batch overrun","etl fail"]},
+ {"id":"legacy_core","name":"Ageing core systems","keywords":["legacy system","mainframe","chief information officer","chief technology officer","core banking system","core banking platform","core banking moderni","core banking change","core banking overhaul","core banking replace","core modern","core conversion","technology modern","modernization","modernisation"]},
+ {"id":"test_regressions","name":"Testing gaps","keywords":["regression","test coverage","escaped defect"]},
+ {"id":"contact_centre","name":"Contact centre overload","keywords":["call wait","contact center","contact centre","call volume","chatbot"]},
+ {"id":"fraud_alerts","name":"Fraud and alert overload","keywords":["false positive","fraud alert","fraud loss","anti-money laundering","fraud detection","scam"]},
+ {"id":"data_silos","name":"Siloed data","keywords":["data silo","data platform","data warehouse","chief data officer","data strategy","single view"]},
+ {"id":"payments_delay","name":"Payment delays","keywords":["payment delay","instant payment","real-time payment","fednow","payments platform","stuck payment"]},
+ {"id":"release_delays","name":"Slow releases","keywords":["release delay","change freeze","release slipped"]},
+ {"id":"model_governance","name":"AI and model governance","keywords":["model risk","ai governance","artificial intelligence","generative ai","model governance"]},
+ {"id":"customer_churn","name":"Customer attrition","keywords":["churn","attrition","customer retention","deposit outflow"]}
+]

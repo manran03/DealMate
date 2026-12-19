@@ -1,0 +1,32 @@
+[
+ {
+  "id": "asha",
+  "name": "Asha Verma",
+  "role": "Account manager",
+  "access": [
+   "calder-wren",
+   "marlowe",
+   "redmarsh",
+   "bexcombe",
+   "stavely",
+   "wexmoor"
+  ],
+  "salt": "b22b87fd8ac6c19a6ed4ffd686a6130f",
+  "hash": "a3dae883db1b6d326996188df7a51434a666ccc7591a510085b9aae13156a2320828381cf3a43a8293c6f81a727d69b91b0ce783d4e594409b337688f4d3e281"
+ },
+ {
+  "id": "daniel",
+  "name": "Daniel Osei",
+  "role": "Account manager",
+  "access": [
+   "pellworth",
+   "tarnbrook",
+   "osterley",
+   "harrowgild",
+   "ironvale",
+   "paxford"
+  ],
+  "salt": "bd3dae5fb91f88a4f0978222dfd58f59",
+  "hash": "ff629e3b1a1529261f645a8c3e8c1ee4b973b4d5bb7d17a91ee42e5db536a70e5ff1f4ecdad10a9a8a31cd71a77245a3620751e584f253720addc7d7d3ad744d"
+ }
+]
