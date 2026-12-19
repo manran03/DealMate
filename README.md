@@ -6,7 +6,7 @@ An AI sales coworker that finds the next deal in data Incedo already has.
 - **New clients:** scans public filings and news live, and ranks companies by signal strength, recency and likeness to past wins.
 - **Workspace:** each salesperson logs in and sees only their own accounts, deals and drafts.
 
-All client data, deals and values are synthetic. Offerings and case studies are illustrative. Leads are real companies with links to public sources.
+All client data, deals and values are synthetic. Offerings come from Incedo's public website, with links, except those marked "(concept)", which are made up for the demo. Which problem each one solves is our own mapping. Case studies are either published by Incedo (linked) or marked illustrative. Leads are real companies with links to public sources.
 
 ## Set up (PowerShell)
 
@@ -20,7 +20,7 @@ python scripts/load_graph.py
 python -m uvicorn dealmate.web.app:app --port 8000
 ```
 
-Open http://127.0.0.1:8000 and log in as `asha` or `daniel`. The password for both is `dealmate-demo`.
+Open http://127.0.0.1:8000 and log in as `manan` or `daniel`. The password for both is `dealmate-demo`.
 
 To connect the services below, copy `.env.example` to `.env`, fill it in and restart the app.
 
@@ -45,12 +45,12 @@ If the database cannot be opened, the saved pages still open, with a notice. Cha
 
 ## Demo script
 
-1. Log in as `asha`. The home page leads with the best opportunity.
+1. Log in as `manan`. The home page leads with the best opportunity.
 2. Choose **See the evidence**. Walk along the path from records to problem, offering and case study. Click a record to show its text.
 3. Show **Who to contact**, choose **Prepare email draft**, edit it, then **Approve and add to deals**. Nothing is sent.
 4. Open **Leads** and choose **Scan market** (about 30 seconds). Open a lead, show the source link and claim it. Note the score of a "Regulatory reporting risk" lead.
 5. Copy the address of the Calder & Wren opportunity, log out, log in as `daniel` and paste it: "Not available".
-6. Log back in as `asha`. In **Deals**, set the Marlowe Savings Bank "Data Governance and Quality" deal to **Won**. Open **Leads**: regulatory leads have moved up, backed by one more anonymised case study.
+6. Log back in as `manan`. In **Deals**, set the Marlowe Savings Bank "AI & Data Services" deal to **Won**. Open **Leads**: regulatory leads have moved up, backed by one more anonymised case study.
 
 ## How it works
 

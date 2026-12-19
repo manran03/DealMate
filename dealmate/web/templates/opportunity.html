@@ -13,11 +13,12 @@
   <section class="card"><h2>Who to contact</h2>
   {% if o.contact %}<h3>{{ o.contact.name }}</h3><p>{{ o.contact.role }}<br><span class="soft">{{ o.contact.email }}</span></p><p class="soft small">Responsible for this area at {{ a.name }}.</p>
   {% else %}<p class="soft">No one at this client is recorded as responsible for this problem. Ask your delivery lead.</p>{% endif %}</section>
+  <section class="card"><h2>About this offering</h2><p class="soft">{{ o.offering.summary }}{% if o.offering.url %} <a class="small" href="{{ o.offering.url }}" target="_blank" rel="noopener noreferrer">See it on Incedo's site</a>{% endif %}</p></section>
   <section class="card"><h2>How the score is made</h2>
   {{ parts.bar("Signal strength", o.signal, "How many records, how detailed and how recent") }}
   {{ parts.bar("Fit", o.fit, (o.peers.bought ~ " of " ~ o.peers.total ~ " similar clients bought this") if o.peers else ("A case study covers this problem" if o.case else "No case study yet")) }}
   {{ parts.bar("Timing", o.timing, "SOW ends " ~ (o.sow_end | nice_date)) }}
   <p class="soft small">The score is the three parts multiplied.</p></section>
-  <section class="card"><h2>Case study</h2>{% if o.case %}<h3>{{ o.case.title }}</h3><p class="soft">{{ o.case.summary }}</p>{% else %}<p class="soft">None covers this problem yet.</p>{% endif %}</section>
+  <section class="card"><h2>Case study</h2>{% if o.case %}<h3>{{ o.case.title }}</h3><p class="soft">{{ o.case.summary }}{% if o.case.url %} <a class="small" href="{{ o.case.url }}" target="_blank" rel="noopener noreferrer">Read it on Incedo's site</a>{% endif %}</p>{% else %}<p class="soft">None covers this problem yet.</p>{% endif %}</section>
 </div></div>
 {% endblock %}

@@ -138,7 +138,7 @@ def rank(rows: list[dict], today: date | None = None) -> list[dict]:
             matches.append({**m, "strength": strength, "recency": recency, "similarity": sim, "wins": len(m["cases"]),
                             "score": round(100 * strength * recency * sim),
                             "signals": sorted(m["signals"], key=lambda s: s["date"], reverse=True),
-                            "case": max(m["cases"], key=lambda c: (c["won"], c["same"]), default=None)})
+                            "case": max(m["cases"], key=lambda c: (bool(c["url"]), c["won"], c["same"]), default=None)})
         if matches:
             matches.sort(key=lambda m: (-m["score"], -m["strength"], m["offering"]["id"]))
             out.append({**row, "matches": matches, "best": matches[0], "score": matches[0]["score"]})

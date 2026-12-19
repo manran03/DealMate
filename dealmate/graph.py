@@ -8,6 +8,7 @@ import functools
 import hashlib
 import json
 import logging
+import os
 import threading
 import time
 import uuid
@@ -23,8 +24,8 @@ _db = _conn = None
 _down_until = 0.0
 
 NODES = {
-    "Industry": "name", "PainPoint": "id, name", "Offering": "id, name, summary, buyer_role, value INT64",
-    "CaseStudy": "id, title, summary, industry, deal_id", "Client": "id, name, health", "SOW": "id, end_date", "Engagement": "id, name",
+    "Industry": "name", "PainPoint": "id, name", "Offering": "id, name, kind, summary, buyer_role, url, value INT64",
+    "CaseStudy": "id, title, summary, industry, url, deal_id", "Client": "id, name, health", "SOW": "id, end_date", "Engagement": "id, name",
     "Source": "id, kind, title, text, date", "Stakeholder": "id, name, role, email", "User": "id, name, role",
     "Deal": "id, stage, next_step, updated, value INT64",
     "Draft": "id, kind, offering, subject, body, status, method, updated, recipient, points STRING[]",
@@ -142,24 +143,52 @@ def _link(a: str, a_id: str, link: str, b: str, b_id: str, **fields) -> None:
 # ---------- loading ----------
 
 def load_all(cat: dict, data: dict, tags: list[dict]) -> None:
-    """Replaces everything in the database. The old data stays if anything fails."""
+    """Builds a new database file, then swaps it in. The old data stays if anything fails."""
+    path, new = config.DB_PATH, config.DB_PATH.with_name(config.DB_PATH.name + ".new")
+    with _lock:
+        _open(create=True)  # fails here if the app has the database open
+        _close()
+        _remove(new)
+        config.DB_PATH = new
+        try:
+            _fill(cat, data, tags)
+        finally:
+            _close()
+            config.DB_PATH = path
+        _remove(path)
+        os.replace(new, path)
+
+
+def _close() -> None:
+    global _db, _conn
+    if _conn:
+        _conn.close()
+        _db.close()
+    _db = _conn = None
+
+
+def _remove(path) -> None:
+    for old in (path, path.with_name(path.name + ".wal")):
+        old.unlink(missing_ok=True)
+
+
+def _fill(cat: dict, data: dict, tags: list[dict]) -> None:
     with _lock:
         _open(create=True)
         for name, columns in NODES.items():
             typed = ", ".join(c if " " in c else f"{c} STRING" for c in columns.split(", "))
-            run(f"CREATE NODE TABLE IF NOT EXISTS {name}({typed}, PRIMARY KEY({columns.split(', ')[0]}))")
+            run(f"CREATE NODE TABLE {name}({typed}, PRIMARY KEY({columns.split(', ')[0]}))")
         for name, columns in LINKS.items():
-            run(f"CREATE REL TABLE IF NOT EXISTS {name}({columns})")
+            run(f"CREATE REL TABLE {name}({columns})")
         with transaction():
-            run("MATCH (n) DETACH DELETE n")
             for p in cat["pain_points"]:
                 _node("PainPoint", id=p["id"], name=p["name"])
             for o in cat["offerings"]:
-                _node("Offering", **{k: o[k] for k in ("id", "name", "summary", "value", "buyer_role")})
+                _node("Offering", **{k: o[k] for k in ("id", "name", "kind", "summary", "value", "buyer_role", "url") if o[k] is not None})
                 for p in o["solves"]:
                     _link("Offering", o["id"], "SOLVES", "PainPoint", p)
             for s in cat["case_studies"]:
-                _node("CaseStudy", **{k: s[k] for k in ("id", "title", "summary", "industry")})
+                _node("CaseStudy", **{k: s[k] for k in ("id", "title", "summary", "industry", "url") if s[k]})
                 _link("CaseStudy", s["id"], "PROVES", "Offering", s["offering"])
                 for p in s["addresses"]:
                     _link("CaseStudy", s["id"], "ADDRESSES", "PainPoint", p)
@@ -234,7 +263,7 @@ def sources(uid: str, cid: str) -> list[dict]:
 def _cases() -> list[dict]:
     """Every case study with its offering and the problems it covers. Anonymised, so open to all users."""
     return run("""MATCH (cs:CaseStudy)-[:PROVES]->(o:Offering) MATCH (cs)-[:ADDRESSES]->(p:PainPoint)
-        RETURN cs.id AS id, cs.title AS title, cs.summary AS summary, cs.industry AS industry, cs.deal_id AS deal_id,
+        RETURN cs.id AS id, cs.title AS title, cs.summary AS summary, cs.industry AS industry, cs.url AS url, cs.deal_id AS deal_id,
                o.id AS offering, collect(p.id) AS pains ORDER BY id""")
 
 
@@ -243,7 +272,7 @@ def gaps(uid: str, cid: str) -> list[dict]:
     """Offerings the client has not bought that solve a problem its own records show."""
     rows = run(ACCESS + """MATCH (c)-[:HAS_SOURCE]->(s:Source)-[x:SHOWS]->(p:PainPoint)<-[:SOLVES]-(o:Offering)
         WHERE NOT EXISTS { MATCH (c)-[:BOUGHT]->(o) }
-        RETURN o.id AS oid, o.name AS oname, o.summary AS summary, o.value AS value, s.id AS id, s.kind AS kind, s.title AS title,
+        RETURN o.id AS oid, o.name AS oname, o.summary AS summary, o.url AS url, o.value AS value, s.id AS id, s.kind AS kind, s.title AS title,
                s.text AS text, s.date AS date, x.quote AS quote, x.method AS method, p.id AS pain_id, p.name AS pain
         ORDER BY oid, id""", uid=uid, cid=cid)
     if not rows:
@@ -257,9 +286,9 @@ def gaps(uid: str, cid: str) -> list[dict]:
     for r in rows:
         oid = r["oid"]
         if oid not in out:
-            out[oid] = {"offering": {"id": oid, "name": r["oname"], "summary": r["summary"], "value": r["value"]},
+            out[oid] = {"offering": {"id": oid, "name": r["oname"], "summary": r["summary"], "url": r["url"], "value": r["value"]},
                         "industry": client["industry"], "sow_end": client["sow_end"], "evidence": [], "people": people,
-                        "cases": [{k: c[k] for k in ("id", "title", "summary", "industry", "pains")} for c in cases if c["offering"] == oid],
+                        "cases": [{k: c[k] for k in ("id", "title", "summary", "industry", "url", "pains")} for c in cases if c["offering"] == oid],
                         "peers": len(peers), "peers_bought": sum(oid in p["bought"] for p in peers)}
         out[oid]["evidence"].append({k: r[k] for k in ("id", "kind", "title", "text", "date", "quote", "method", "pain_id", "pain")})
     return list(out.values())
@@ -278,8 +307,9 @@ def leads(uid: str) -> list[dict]:
     rows = run("""MATCH (:User {id: $uid}) MATCH (p:Prospect)-[:IN_INDUSTRY]->(i:Industry)
         RETURN p.id AS id, p.name AS name, i.name AS industry ORDER BY id""", uid=uid)
     found = run("""MATCH (p:Prospect)-[x:SHOWS]->(pp:PainPoint)<-[:SOLVES]-(o:Offering)
+        WHERE o.kind <> 'concept'  // leads are real companies, so only real offerings are suggested
         RETURN p.id AS pid, pp.id AS pain_id, pp.name AS pain, o.id AS oid, o.name AS oname, o.summary AS summary, o.buyer_role AS buyer_role,
-               o.value AS value, x.quote AS quote, x.url AS url, x.date AS date, x.type AS type, x.title AS title, x.source AS source, x.method AS method
+               o.url AS ourl, o.value AS value, x.quote AS quote, x.url AS url, x.date AS date, x.type AS type, x.title AS title, x.source AS source, x.method AS method
         ORDER BY pid, pain_id, oid, date DESC, url""")
     contacts = run("MATCH (k:Contact)-[:CONTACT_AT]->(p:Prospect) RETURN p.id AS pid, k.name AS name, k.role AS role, k.url AS url, k.quote AS quote ORDER BY k.id")
     claims = {r["pid"]: {"id": r["id"], "name": r["name"]} for r in
@@ -290,8 +320,8 @@ def leads(uid: str) -> list[dict]:
         for f in (f for f in found if f["pid"] == row["id"]):
             m = matches.setdefault((f["pain_id"], f["oid"]), {
                 "pain_id": f["pain_id"], "pain": f["pain"], "signals": [],
-                "offering": {"id": f["oid"], "name": f["oname"], "summary": f["summary"], "buyer_role": f["buyer_role"], "value": f["value"]},
-                "cases": [{"id": c["id"], "title": c["title"], "summary": c["summary"], "same": c["industry"] == row["industry"],
+                "offering": {"id": f["oid"], "name": f["oname"], "summary": f["summary"], "buyer_role": f["buyer_role"], "url": f["ourl"], "value": f["value"]},
+                "cases": [{"id": c["id"], "title": c["title"], "summary": c["summary"], "url": c["url"], "same": c["industry"] == row["industry"],
                            "won": c["deal_id"] is not None} for c in cases if c["offering"] == f["oid"] and f["pain_id"] in c["pains"]]})
             m["signals"].append({k: f[k] for k in ("quote", "url", "date", "type", "title", "source", "method")})
         row["matches"] = list(matches.values())

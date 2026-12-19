@@ -5,7 +5,7 @@ from datetime import date, timedelta
 import httpx
 import pytest
 
-from dealmate import auth, config, extract, graph, guardrails, llm, opportunities, prospects, scoring
+from dealmate import auth, catalogue, config, extract, graph, guardrails, llm, opportunities, prospects, scoring
 from dealmate.market import edgar, gdelt, scan, search
 
 TODAY = date(2026, 6, 1)
@@ -92,6 +92,16 @@ def test_other_client_names_are_blocked():
         guardrails.check_no_other_client("As we did for calder &\nWren Bank last year", ["Calder & Wren Bank"])
     assert "Calder" not in str(err.value)
     guardrails.check_no_other_client("As we did for a regional bank", ["Calder & Wren Bank"])
+
+
+def test_catalogue_is_labelled():
+    offers = {o["id"]: o for o in catalogue.load("offerings")}
+    for o in offers.values():
+        assert (o["kind"] == "concept") == (o["url"] is None) == ("(concept)" in o["name"])
+        assert set(o["solves"]) <= catalogue.pain_ids()
+    for c in catalogue.load("case_studies"):
+        assert c["offering"] in offers and set(c["addresses"]) <= set(offers[c["offering"]]["solves"])
+        assert c["summary"].startswith("Published by Incedo" if c["url"] else "Illustrative")
 
 
 def test_data_is_consistent(data, answer_key):
@@ -204,9 +214,9 @@ def test_source_parsers():
 # ---------- login ----------
 
 def test_login_and_tampered_cookie():
-    token = auth.login("Asha", "dealmate-demo")
-    assert auth.current(token)["id"] == "asha"
-    assert auth.login("asha", "wrong") is None and auth.login("nobody", "dealmate-demo") is None
+    token = auth.login("Manan", "dealmate-demo")
+    assert auth.current(token)["id"] == "manan"
+    assert auth.login("manan", "wrong") is None and auth.login("nobody", "dealmate-demo") is None
     assert auth.current(token[:-2] + "xx") is None and auth.current(None) is None
 
 

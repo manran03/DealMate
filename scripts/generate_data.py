@@ -13,27 +13,27 @@ DEMO_PASSWORD = "dealmate-demo"
 
 # (id, name, industry, bought, SOW days left, health)
 CLIENTS = [
-    (HERO, "Calder & Wren Bank", "Banking", ["managed-apps", "qa-auto", "data-platform"], 70, "Amber"),
-    (SECOND, "Pellworth Credit Union", "Banking", ["managed-apps", "recon-auto"], 150, "Green"),
-    ("marlowe", "Marlowe Savings Bank", "Banking", ["recon-auto", "qa-auto"], 210, "Green"),
-    ("tarnbrook", "Tarnbrook Bancorp", "Banking", ["recon-auto", "data-gov"], 320, "Green"),
-    ("osterley", "Osterley Commercial Bank", "Banking", ["recon-auto", "data-gov", "core-mod"], 45, "Amber"),
-    ("quillfeather", "Quillfeather Bank", "Banking", ["data-gov", "finops"], 400, "Green"),
-    ("redmarsh", "Redmarsh Lending", "Banking", ["digital-onb", "managed-apps"], 130, "Green"),
-    ("bexcombe", "Bexcombe Insurance", "Insurance", ["digital-onb", "cx-ai"], 95, "Green"),
-    ("harrowgild", "Harrowgild Mutual", "Insurance", ["data-platform"], 260, "Amber"),
-    ("lindenmoor", "Lindenmoor Life", "Insurance", ["qa-auto", "cx-ai"], 180, "Green"),
-    ("stavely", "Stavely Wealth Partners", "Wealth management", ["data-platform", "finops"], 110, "Green"),
-    ("crestfallow", "Crestfallow Advisers", "Wealth management", ["managed-apps"], 300, "Green"),
-    ("ironvale", "Ironvale Asset Management", "Wealth management", ["data-gov"], 75, "Red"),
-    ("paxford", "Paxford Payments", "Payments", ["fraud-ai", "managed-apps"], 220, "Green"),
-    ("wexmoor", "Wexmoor Card Services", "Payments", ["fraud-ai", "qa-auto"], 60, "Amber"),
+    (HERO, "Calder & Wren Bank", "Banking", ["ops-transform", "digital-eng", "dataxel"], 70, "Amber"),
+    (SECOND, "Pellworth Credit Union", "Banking", ["ops-transform", "navigator"], 150, "Green"),
+    ("marlowe", "Marlowe Savings Bank", "Banking", ["navigator", "digital-eng"], 210, "Green"),
+    ("tarnbrook", "Tarnbrook Bancorp", "Banking", ["navigator", "ai-data"], 320, "Green"),
+    ("osterley", "Osterley Commercial Bank", "Banking", ["navigator", "ai-data", "digital-eng"], 45, "Amber"),
+    ("quillfeather", "Quillfeather Bank", "Banking", ["ai-data", "brainspark"], 400, "Green"),
+    ("redmarsh", "Redmarsh Lending", "Banking", ["experience-design", "ops-transform"], 130, "Green"),
+    ("bexcombe", "Bexcombe Insurance", "Insurance", ["experience-design", "lighthouse"], 95, "Green"),
+    ("harrowgild", "Harrowgild Mutual", "Insurance", ["dataxel"], 260, "Amber"),
+    ("lindenmoor", "Lindenmoor Life", "Insurance", ["digital-eng", "lighthouse"], 180, "Green"),
+    ("stavely", "Stavely Wealth Partners", "Wealth management", ["dataxel", "brainspark"], 110, "Green"),
+    ("crestfallow", "Crestfallow Advisers", "Wealth management", ["ops-transform"], 300, "Green"),
+    ("ironvale", "Ironvale Asset Management", "Wealth management", ["ai-data"], 75, "Red"),
+    ("paxford", "Paxford Payments", "Payments", ["cybersecurity", "ops-transform"], 220, "Green"),
+    ("wexmoor", "Wexmoor Card Services", "Payments", ["cybersecurity", "digital-eng"], 60, "Amber"),
 ]
 ACCESS = {
-    "asha": [HERO, "marlowe", "redmarsh", "bexcombe", "stavely", "wexmoor"],
+    "manan": [HERO, "marlowe", "redmarsh", "bexcombe", "stavely", "wexmoor"],
     "daniel": [SECOND, "tarnbrook", "osterley", "harrowgild", "ironvale", "paxford"],
 }
-NAMES = {"asha": "Asha Verma", "daniel": "Daniel Osei"}
+NAMES = {"manan": "Manan Ranka", "daniel": "Daniel Osei"}
 
 SYS = ["GL", "card ledger", "treasury ledger", "loan system", "payments hub", "securities ledger"]
 TEAM = ["Finance Ops", "Treasury Ops", "Risk Reporting", "Branch Ops", "Card Ops"]
@@ -48,30 +48,46 @@ THEMES = {
         ("Matching rules miss part payments", "Current matching rules do not handle part payments from the {sys}. About {n} items a day go to manual review."),
         ("Month-end breaks queue growing", "The breaks queue for the {sys} stands at {n} and {team} expects month-end to slip by {h} hours."),
         ("{team} still matching by hand", "{team} is tying out the {sys} line by line in Excel. It took {h} hours today for {n} rows."),
+        # The rest describe the problem without its usual words, so keyword rules miss them.
+        ("Numbers don't agree again", "{sys} and the bank statement are {n} lines apart this morning. {team} is going through them one by one."),
+        ("Need more hands at close", "Third month running {team} stayed past {hh}:00 ticking off entries between two systems."),
+        ("Spreadsheet crashed, work lost", "The file {team} uses to compare the {sys} with the bank crashed at row {n}. {h} hours of work gone."),
     ],
     "data_quality": [
         ("Duplicate customer records in {sys}", "{n} duplicate customer records found in the {sys}. {team} cannot tell which one is correct."),
         ("Risk report shows inconsistent figures", "The weekly risk report has inconsistent figures against the {sys}. There is no data owner to confirm the right number."),
         ("Missing lineage for {sys} fields", "Audit asked where {n} fields come from. There is missing lineage between the {sys} and the report."),
+        ("Same customer, three addresses", "{team} found one customer held {h} times in the {sys}, each with a different address."),
+        ("Which number is right?", "Two reports give different exposure totals for the same day. {team} does not know who to ask."),
+        ("Poor data quality in {sys} extract", "{n} rows in the {sys} extract have blank country codes. {team} fixed them by hand."),
     ],
     "reg_reporting": [
         ("Regulatory return needs rework", "The regulatory return was sent back with {n} queries. {team} spent {h} hours tracing numbers to the {sys}."),
+        ("Late changes to a regulatory report", "{team} had to change {n} cells in the regulatory report on the day it was due."),
     ],
     "onboarding": [
         ("Business account opening takes days", "Account opening for a business customer in {site} has waited {h} days for documents to be re-keyed."),
         ("KYC documents requested twice", "{site} branch asked the customer for the same KYC documents twice because the first upload was not linked."),
         ("Identity check queue backed up", "The identity check queue holds {n} applications. {site} customers are calling for updates."),
+        ("New customer gave up", "{site}: a business customer walked away after {h} visits with the same paperwork."),
+        ("Forms typed in twice", "{site} staff copy each new customer's details from the web form into the {sys} by hand."),
+        ("Onboarding status not visible", "Customers in {site} phone to ask about onboarding because nothing tells them where they are."),
     ],
     "cloud_cost": [
         ("Cloud bill above forecast", "This month's cloud bill is {n} percent of plan for the analytics account. No one can say which team caused it."),
         ("Idle cluster left running in {site}", "An idle cluster in the {site} environment ran for {h} days with no jobs."),
+        ("Who owns this spend?", "Finance asked about {h} test environments that nobody has used since spring. We are still paying for them."),
+        ("Cloud cost report missing tags", "{n} resources have no owner tag, so the cloud cost report cannot be split by team."),
     ],
     "test_regressions": [
         ("Regression after {sys} release", "A regression in the {sys} screen was found by {team} after release and has been patched."),
+        ("Old bug is back in {sys}", "The rounding bug fixed last quarter is back after the weekend release. Regression pack did not cover it."),
     ],
     "batch_failures": [
         ("Overnight batch overran", "The overnight batch for the {sys} finished {h} hours late. Restarted by the support team."),
         ("Batch job retry needed", "One batch job feeding the {sys} failed and passed on retry."),
+        ("Morning file late", "{team} got the {sys} file {h} hours late. The overnight batch had stopped waiting for disk space."),
+        ("ETL failed on bad date", "ETL failed on a bad date in the {sys} feed. Row skipped and rerun by support."),
     ],
     "contact_centre": [("Long call wait reported", "Customers in {site} reported a long call wait on Monday morning.")],
     "fraud_alerts": [("False positive on card block", "A card was blocked by a false positive. {team} released it the same day.")],
@@ -85,15 +101,29 @@ THEMES = {
         ("Font too small on {sys} screen", "Request from {team} to increase the font on the {sys} screen."),
         ("Laptop replacement, {site}", "Battery fault on a laptop in {site}. Replacement sent."),
         ("Update distribution list", "Remove {h} leavers from the {team} distribution list."),
+        ("Meeting room screen, {site}", "Screen in {site} room {h} shows no signal. Cable replaced."),
+        ("Software request", "{team} needs a PDF editor for {h} people. Approved and installed."),
+        ("Cannot open attachment", "User in {site} could not open a zip file from a supplier. Sent again as PDF."),
+        ("Phone headset request", "{h} headsets for {team} in {site}. Ordered."),
+        ("Badge not working, {site}", "Door badge stopped working for one person in {site}. Reissued."),
+        ("Calendar invites an hour out", "Invites show one hour late for {team} after the clock change. Setting corrected."),
+        ("Add a column filter in {sys}", "Nice to have: {team} would like to filter the {sys} list by branch."),
+        ("Leaver account, {site}", "Please close the account of a leaver in {site} on Friday."),
+        ("How do I export from {sys}?", "Question from {team}. Sent the help page."),
+        ("Slow wifi on floor {h}", "Wifi slow in {site} at lunchtime. Access point restarted."),
     ],
 }
+# People write tickets differently. Most get one of these, none of which hints at the problem.
+OPENERS = ["Hi team, ", "Hello, ", "Morning all. ", "Following up: ", "FYI. ", "", "", "", "", ""]
+CLOSERS = [" Can someone look today?", " Same as last week.", " Not urgent.", " Please call me if unclear.", " Workaround in place.",
+           " Closing for now.", " Raised by phone.", " Second time this month.", "", "", "", "", "", ""]
 HERO_MIX = {"reconciliation": 31, "data_quality": 11, "reg_reporting": 4, "onboarding": 9, "cloud_cost": 8,
             "test_regressions": 9, "batch_failures": 12, "contact_centre": 2, "fraud_alerts": 2}
 SECOND_MIX = {"onboarding": 10, "data_quality": 4, "batch_failures": 4}
 
 HERO_DOCS = [
     ("status", 84, "Status report, period 1", "Overall status is amber. Application support met its service levels.\nRisk: Finance is still running the reconciliation in spreadsheets and expects more manual work at quarter end.\nNext step: agree the support rota."),
-    ("status", 56, "Status report, period 2", "Overall status is green. The test automation pack now covers payments.\nRisk: the regulatory return depends on figures that two teams calculate differently.\nNext step: confirm the release date."),
+    ("status", 56, "Status report, period 2", "Overall status is green. The automated tests now cover payments.\nRisk: the regulatory return depends on figures that two teams calculate differently.\nNext step: confirm the release date."),
     ("status", 28, "Status report, period 3", "Overall status is amber.\nIssue: cloud spend on the analytics account passed its budget for the second month.\nIssue: duplicate customer records delayed the risk dashboard by a week."),
     ("status", 7, "Status report, period 4", "Overall status is amber. The data platform release went live.\nRisk: month-end reconciliation took four days against a target of two.\nNext step: plan the final quarter of the SOW."),
     ("note", 40, "Meeting note: finance operations review", "Attendees: Helena Marsh, Incedo delivery lead.\nHelena said the team cannot keep adding people to clear reconciliation breaks every month.\nShe asked what other banks of this size do.\nAction: delivery lead to share options."),
@@ -117,14 +147,16 @@ def tickets(rng, client_id, prefix, mix, total, today):
     themes = [t for t, n in mix.items() for _ in range(n)]
     themes += ["noise"] * (total - len(themes))
     rng.shuffle(themes)
-    rows = []
+    rows, decks = [], {}
     for i, theme in enumerate(themes):
-        title, body = rng.choice(THEMES[theme])
+        if not decks.get(theme):  # use every template once before repeating any
+            decks[theme] = rng.sample(THEMES[theme], len(THEMES[theme]))
+        title, body = decks[theme].pop()
         slots = dict(sys=rng.choice(SYS), team=rng.choice(TEAM), site=rng.choice(SITE),
                      n=rng.randint(104, 480), h=rng.randint(2, 9), hh=rng.randint(11, 17))
         ago = int(180 * (1 - i / total)) + rng.randint(0, 3)
         rows.append({"id": f"{prefix}-{1001 + i}", "client": client_id, "kind": "ticket", "title": title.format(**slots),
-                     "text": body.format(**slots), "date": str(today - timedelta(days=ago)), "_theme": theme})
+                     "text": rng.choice(OPENERS) + body.format(**slots) + rng.choice(CLOSERS), "date": str(today - timedelta(days=ago)), "_theme": theme})
     return rows
 
 
@@ -149,18 +181,18 @@ def build(today):
         users.append(dict(id=uid, name=NAMES[uid], role="Account manager", access=access, salt=salt,
                           hash=password_hash(DEMO_PASSWORD, salt)))
     plan = [  # owner, client, offering, stage, next step
-        ("asha", "marlowe", "data-gov", "Proposal", "Send revised scope"),
-        ("asha", "redmarsh", "recon-auto", "Meeting", "Demo on Thursday"),
-        ("asha", "bexcombe", "data-platform", "Contacted", "Follow up call"),
-        ("asha", "stavely", "cx-ai", "New", "Find a sponsor"),
-        ("asha", "wexmoor", "finops", "Proposal", "Agree price"),
-        ("asha", "bexcombe", "qa-auto", "Lost", "Revisit next year"),
-        ("daniel", "tarnbrook", "digital-onb", "Meeting", "Workshop with operations"),
-        ("daniel", "osterley", "finops", "Contacted", "Waiting for reply"),
-        ("daniel", "harrowgild", "cx-ai", "Proposal", "Legal review"),
-        ("daniel", "ironvale", "data-platform", "New", "Book first call"),
-        ("daniel", "paxford", "qa-auto", "Meeting", "Share plan"),
-        ("daniel", SECOND, "finops", "Lost", "No budget"),
+        ("manan", "marlowe", "ai-data", "Proposal", "Send revised scope"),
+        ("manan", "redmarsh", "navigator", "Meeting", "Demo on Thursday"),
+        ("manan", "bexcombe", "dataxel", "Contacted", "Follow up call"),
+        ("manan", "stavely", "lighthouse", "New", "Find a sponsor"),
+        ("manan", "wexmoor", "incedopay", "Proposal", "Agree price"),
+        ("manan", "bexcombe", "digital-eng", "Lost", "Revisit next year"),
+        ("daniel", "tarnbrook", "experience-design", "Meeting", "Workshop with operations"),
+        ("daniel", "osterley", "brainspark", "Contacted", "Waiting for reply"),
+        ("daniel", "harrowgild", "lighthouse", "Proposal", "Legal review"),
+        ("daniel", "ironvale", "dataxel", "New", "Book first call"),
+        ("daniel", "paxford", "digital-eng", "Meeting", "Share plan"),
+        ("daniel", SECOND, "lighthouse", "Lost", "No budget"),
     ]
     values = {o["id"]: o["value"] for o in json.loads((ROOT / "data/catalogue/offerings.json").read_text("utf-8"))}
     deals = [dict(id=f"deal-{i:02}", owner=o, client=c, offering=off, stage=s, next_step=n,
@@ -176,7 +208,7 @@ def main(today=None):
         (OUT / f"{name}.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False), "utf-8")
     # Answer key for tests only; the app never reads it.
     (ROOT / "tests" / "answer_key.json").write_text(json.dumps(
-        {"planted": ["recon-auto", "data-gov", "digital-onb", "finops"], "themes": truth}, indent=1), "utf-8")
+        {"planted": ["navigator", "ai-data", "experience-design", "cloud-cost"], "themes": truth}, indent=1), "utf-8")
     print({k: len(v) for k, v in data.items()})
 
 

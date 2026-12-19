@@ -13,5 +13,6 @@
  {"id":"payments_delay","name":"Payment delays","keywords":["payment delay","instant payment","real-time payment","fednow","payments platform","stuck payment"]},
  {"id":"release_delays","name":"Slow releases","keywords":["release delay","change freeze","release slipped"]},
  {"id":"model_governance","name":"AI and model governance","keywords":["model risk","ai governance","artificial intelligence","generative ai","model governance"]},
- {"id":"customer_churn","name":"Customer attrition","keywords":["churn","attrition","customer retention","deposit outflow"]}
+ {"id":"customer_churn","name":"Customer attrition","keywords":["churn","attrition","customer retention","deposit outflow"]},
+ {"id":"security_gaps","name":"Security gaps","keywords":["phishing","single sign-on","unpatched"]}
 ]

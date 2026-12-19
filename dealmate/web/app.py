@@ -38,7 +38,7 @@ def counts_text(counts: dict) -> str:
     return parts[0] if len(parts) == 1 else f"{', '.join(parts[:-1])} and {parts[-1]}"
 
 
-def evidence_path(nodes: list[dict], pain: str, offering: str, case: str | None) -> dict:
+def evidence_path(nodes: list[dict], pain: str, offering: str, case: dict | None) -> dict:
     """Positions for the four-column picture. Extra sources are folded into one node."""
     shown = nodes[:5]
     left = [{"label": n["label"], "sub": n["sub"], "href": n["href"]} for n in shown]
@@ -48,7 +48,8 @@ def evidence_path(nodes: list[dict], pain: str, offering: str, case: str | None)
     top = (height - len(left) * step) / 2
     for i, n in enumerate(left):
         n["y"] = top + i * step + 5
-    return {"left": left, "height": height, "mid": height / 2, "pain": pain, "offering": offering, "case": case}
+    return {"left": left, "height": height, "mid": height / 2, "pain": pain, "offering": offering, "case": case and case["title"],
+            "case_note": case and ("Published by Incedo" if case["url"] else "Recent win" if case["id"].startswith("won-") else "Illustrative example")}
 
 
 templates.env.filters.update(money=money, nice_date=nice_date, nice_time=nice_time, counts=counts_text, q=lambda s: quote(s or "", safe=""))
@@ -180,7 +181,7 @@ def opportunity_page(request, user, cid, oid, status=200, **extra):
         raise missing()
     nodes = [{"label": e["id"], "sub": e["title"], "href": f"#src-{e['id']}"} for e in opp["evidence"]]
     return page(request, "opportunity.html", user, status, a=acc, o=opp, draft=my_draft(user["id"], "client", cid, oid), kind="client",
-                target=cid, path=evidence_path(nodes, opp["pain"], opp["offering"]["name"], opp["case"] and opp["case"]["title"]), **extra)
+                target=cid, path=evidence_path(nodes, opp["pain"], opp["offering"]["name"], opp["case"]), **extra)
 
 
 @app.get("/accounts/{cid}/opportunities/{oid}")
@@ -212,7 +213,7 @@ def lead_page(request, user, pid, status=200, **extra):
     nodes = [{"label": s["type"].capitalize(), "sub": s["title"], "href": f"#sig-{i}"} for i, s in enumerate(best["signals"], 1)]
     return page(request, "lead.html", user, status, p=lead, m=best, mine=mine, kind="prospect", target=pid,
                 draft=my_draft(user["id"], "prospect", pid, best["offering"]["id"]) if mine else None,
-                path=evidence_path(nodes, best["pain"], best["offering"]["name"], best["case"] and best["case"]["title"]), **extra)
+                path=evidence_path(nodes, best["pain"], best["offering"]["name"], best["case"]), **extra)
 
 
 @app.get("/leads/{pid}")

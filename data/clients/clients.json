@@ -4,9 +4,9 @@
   "name": "Calder & Wren Bank",
   "industry": "Banking",
   "bought": [
-   "managed-apps",
-   "qa-auto",
-   "data-platform"
+   "ops-transform",
+   "digital-eng",
+   "dataxel"
   ],
   "health": "Amber",
   "sow_id": "SOW-calder-wren",
@@ -17,8 +17,8 @@
   "name": "Pellworth Credit Union",
   "industry": "Banking",
   "bought": [
-   "managed-apps",
-   "recon-auto"
+   "ops-transform",
+   "navigator"
   ],
   "health": "Green",
   "sow_id": "SOW-pellworth",
@@ -29,8 +29,8 @@
   "name": "Marlowe Savings Bank",
   "industry": "Banking",
   "bought": [
-   "recon-auto",
-   "qa-auto"
+   "navigator",
+   "digital-eng"
   ],
   "health": "Green",
   "sow_id": "SOW-marlowe",
@@ -41,8 +41,8 @@
   "name": "Tarnbrook Bancorp",
   "industry": "Banking",
   "bought": [
-   "recon-auto",
-   "data-gov"
+   "navigator",
+   "ai-data"
   ],
   "health": "Green",
   "sow_id": "SOW-tarnbrook",
@@ -53,9 +53,9 @@
   "name": "Osterley Commercial Bank",
   "industry": "Banking",
   "bought": [
-   "recon-auto",
-   "data-gov",
-   "core-mod"
+   "navigator",
+   "ai-data",
+   "digital-eng"
   ],
   "health": "Amber",
   "sow_id": "SOW-osterley",
@@ -66,8 +66,8 @@
   "name": "Quillfeather Bank",
   "industry": "Banking",
   "bought": [
-   "data-gov",
-   "finops"
+   "ai-data",
+   "brainspark"
   ],
   "health": "Green",
   "sow_id": "SOW-quillfeather",
@@ -78,8 +78,8 @@
   "name": "Redmarsh Lending",
   "industry": "Banking",
   "bought": [
-   "digital-onb",
-   "managed-apps"
+   "experience-design",
+   "ops-transform"
   ],
   "health": "Green",
   "sow_id": "SOW-redmarsh",
@@ -90,8 +90,8 @@
   "name": "Bexcombe Insurance",
   "industry": "Insurance",
   "bought": [
-   "digital-onb",
-   "cx-ai"
+   "experience-design",
+   "lighthouse"
   ],
   "health": "Green",
   "sow_id": "SOW-bexcombe",
@@ -102,7 +102,7 @@
   "name": "Harrowgild Mutual",
   "industry": "Insurance",
   "bought": [
-   "data-platform"
+   "dataxel"
   ],
   "health": "Amber",
   "sow_id": "SOW-harrowgild",
@@ -113,8 +113,8 @@
   "name": "Lindenmoor Life",
   "industry": "Insurance",
   "bought": [
-   "qa-auto",
-   "cx-ai"
+   "digital-eng",
+   "lighthouse"
   ],
   "health": "Green",
   "sow_id": "SOW-lindenmoor",
@@ -125,8 +125,8 @@
   "name": "Stavely Wealth Partners",
   "industry": "Wealth management",
   "bought": [
-   "data-platform",
-   "finops"
+   "dataxel",
+   "brainspark"
   ],
   "health": "Green",
   "sow_id": "SOW-stavely",
@@ -137,7 +137,7 @@
   "name": "Crestfallow Advisers",
   "industry": "Wealth management",
   "bought": [
-   "managed-apps"
+   "ops-transform"
   ],
   "health": "Green",
   "sow_id": "SOW-crestfallow",
@@ -148,7 +148,7 @@
   "name": "Ironvale Asset Management",
   "industry": "Wealth management",
   "bought": [
-   "data-gov"
+   "ai-data"
   ],
   "health": "Red",
   "sow_id": "SOW-ironvale",
@@ -159,8 +159,8 @@
   "name": "Paxford Payments",
   "industry": "Payments",
   "bought": [
-   "fraud-ai",
-   "managed-apps"
+   "cybersecurity",
+   "ops-transform"
   ],
   "health": "Green",
   "sow_id": "SOW-paxford",
@@ -171,8 +171,8 @@
   "name": "Wexmoor Card Services",
   "industry": "Payments",
   "bought": [
-   "fraud-ai",
-   "qa-auto"
+   "cybersecurity",
+   "digital-eng"
   ],
   "health": "Amber",
   "sow_id": "SOW-wexmoor",

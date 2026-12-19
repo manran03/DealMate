@@ -1,122 +1,122 @@
 [
  {
   "id": "deal-01",
-  "owner": "asha",
+  "owner": "manan",
   "client": "marlowe",
-  "offering": "data-gov",
+  "offering": "ai-data",
   "stage": "Proposal",
   "next_step": "Send revised scope",
-  "value": 330000,
-  "updated": "2026-11-25"
+  "value": 390000,
+  "updated": "2026-11-29"
  },
  {
   "id": "deal-02",
-  "owner": "asha",
+  "owner": "manan",
   "client": "redmarsh",
-  "offering": "recon-auto",
+  "offering": "navigator",
   "stage": "Meeting",
   "next_step": "Demo on Thursday",
-  "value": 455000,
-  "updated": "2026-12-12"
+  "value": 400000,
+  "updated": "2026-12-02"
  },
  {
   "id": "deal-03",
-  "owner": "asha",
+  "owner": "manan",
   "client": "bexcombe",
-  "offering": "data-platform",
+  "offering": "dataxel",
   "stage": "Contacted",
   "next_step": "Follow up call",
-  "value": 600000,
-  "updated": "2026-12-18"
- },
- {
-  "id": "deal-04",
-  "owner": "asha",
-  "client": "stavely",
-  "offering": "cx-ai",
-  "stage": "New",
-  "next_step": "Find a sponsor",
-  "value": 330000,
+  "value": 700000,
   "updated": "2026-12-05"
  },
  {
+  "id": "deal-04",
+  "owner": "manan",
+  "client": "stavely",
+  "offering": "lighthouse",
+  "stage": "New",
+  "next_step": "Find a sponsor",
+  "value": 355000,
+  "updated": "2026-12-10"
+ },
+ {
   "id": "deal-05",
-  "owner": "asha",
+  "owner": "manan",
   "client": "wexmoor",
-  "offering": "finops",
+  "offering": "incedopay",
   "stage": "Proposal",
   "next_step": "Agree price",
-  "value": 195000,
-  "updated": "2026-12-11"
+  "value": 415000,
+  "updated": "2026-12-04"
  },
  {
   "id": "deal-06",
-  "owner": "asha",
+  "owner": "manan",
   "client": "bexcombe",
-  "offering": "qa-auto",
+  "offering": "digital-eng",
   "stage": "Lost",
   "next_step": "Revisit next year",
-  "value": 225000,
+  "value": 1010000,
   "updated": "2026-12-19"
  },
  {
   "id": "deal-07",
   "owner": "daniel",
   "client": "tarnbrook",
-  "offering": "digital-onb",
+  "offering": "experience-design",
   "stage": "Meeting",
   "next_step": "Workshop with operations",
-  "value": 390000,
-  "updated": "2026-12-05"
+  "value": 310000,
+  "updated": "2026-12-12"
  },
  {
   "id": "deal-08",
   "owner": "daniel",
   "client": "osterley",
-  "offering": "finops",
+  "offering": "brainspark",
   "stage": "Contacted",
   "next_step": "Waiting for reply",
-  "value": 180000,
+  "value": 315000,
   "updated": "2026-12-02"
  },
  {
   "id": "deal-09",
   "owner": "daniel",
   "client": "harrowgild",
-  "offering": "cx-ai",
+  "offering": "lighthouse",
   "stage": "Proposal",
   "next_step": "Legal review",
-  "value": 345000,
-  "updated": "2026-11-25"
+  "value": 295000,
+  "updated": "2026-12-01"
  },
  {
   "id": "deal-10",
   "owner": "daniel",
   "client": "ironvale",
-  "offering": "data-platform",
+  "offering": "dataxel",
   "stage": "New",
   "next_step": "Book first call",
-  "value": 535000,
-  "updated": "2026-12-07"
+  "value": 620000,
+  "updated": "2026-12-08"
  },
  {
   "id": "deal-11",
   "owner": "daniel",
   "client": "paxford",
-  "offering": "qa-auto",
+  "offering": "digital-eng",
   "stage": "Meeting",
   "next_step": "Share plan",
-  "value": 225000,
-  "updated": "2026-12-11"
+  "value": 775000,
+  "updated": "2026-12-12"
  },
  {
   "id": "deal-12",
   "owner": "daniel",
   "client": "pellworth",
-  "offering": "finops",
+  "offering": "lighthouse",
   "stage": "Lost",
   "next_step": "No budget",
-  "value": 205000,
-  "updated": "2026-12-03"
+  "value": 285000,
+  "updated": "2026-12-09"
  }
 ]

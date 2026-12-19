@@ -1,7 +1,7 @@
 [
  {
-  "id": "asha",
-  "name": "Asha Verma",
+  "id": "manan",
+  "name": "Manan Ranka",
   "role": "Account manager",
   "access": [
    "calder-wren",
@@ -11,8 +11,8 @@
    "stavely",
    "wexmoor"
   ],
-  "salt": "b22b87fd8ac6c19a6ed4ffd686a6130f",
-  "hash": "a3dae883db1b6d326996188df7a51434a666ccc7591a510085b9aae13156a2320828381cf3a43a8293c6f81a727d69b91b0ce783d4e594409b337688f4d3e281"
+  "salt": "0d30e560a85ab9f279620209f8114474",
+  "hash": "202ed4da8d84c3487d2d3ed4dc3990a051770caa88c033f8ce4044de3c345fa003e05694443e081bb7340f20845902d4804b4b169a9c5a9bb4e0f5a47963e3e4"
  },
  {
   "id": "daniel",

@@ -22,7 +22,7 @@ def build(gap: dict, today: date) -> dict | None:
 
     pains = {p for p, _ in weight}
     cases = sorted((c for c in gap["cases"] if pains & set(c["pains"])),
-                   key=lambda c: (c["industry"] != gap["industry"], pain_id not in c["pains"], c["id"]))
+                   key=lambda c: (pain_id not in c["pains"], c["industry"] != gap["industry"], c["id"]))
     owners = [p for p in gap["people"] if pain_id in p["owns"]]
     enough = gap["peers"] >= scoring.MIN_PEERS and gap["peers_bought"] >= scoring.MIN_PEERS
     signal = scoring.signal_strength(unique, today)

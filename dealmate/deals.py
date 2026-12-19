@@ -38,7 +38,9 @@ def find(uid: str, kind: str, target: str, offering: str) -> dict | None:
     if not lead or (lead["claimed"] or {}).get("id") != uid:
         return None
     match = next((m for m in lead["matches"] if m["offering"]["id"] == offering), None)
-    return match and {"name": lead["name"], "offering": match["offering"], "pain": match["pain"], "case": match["case"],
+    return match and {"name": lead["name"], "offering": match["offering"], "pain": match["pain"],
+                      # A real company is only told about case studies Incedo has published.
+                      "case": match["case"] if match["case"] and match["case"]["url"] else None,
                       "contact": lead["contacts"][0] if lead["contacts"] else None,
                       "quotes": [s["quote"] for s in match["signals"][:3]], "count": len(match["signals"]), "sow_days": None}
 
@@ -52,8 +54,9 @@ def template(facts: dict, kind: str, sender: str) -> Message:
     else:
         seen = f"I read the recent public news about {facts['name']}, and one theme stood out: {pain}."
         support = f"{facts['pain']}: shown by {n} public signal{'s' if n != 1 else ''}."
+    service = offer["name"] if offer["name"].startswith("Incedo") else f"Incedo's {offer['name']}"
     case = " We have an anonymised example from a similar organisation that I can share." if facts["case"] else ""
-    body = (f"{hello}\n\n{seen}\n\nIncedo's {offer['name']} service may help. {offer['summary']}{case}\n\n"
+    body = (f"{hello}\n\n{seen}\n\n{service} may help. {offer['summary']}{case}\n\n"
             "Would you have 30 minutes in the next two weeks to talk it through? "
             f"If this is not a priority now, I would still value your view.\n\nKind regards,\n{sender}")
     days = facts["sow_days"]

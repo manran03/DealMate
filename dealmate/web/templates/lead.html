@@ -14,10 +14,11 @@
   {% for k in p.contacts %}<h3>{{ k.name }}</h3><p>{{ k.role }}<br><a class="small" href="{{ k.url }}" target="_blank" rel="noopener noreferrer">Named in this source</a></p>
   {% else %}<h3>Look for the {{ m.offering.buyer_role }}</h3><p class="soft">No public source in this scan names a person for this role.</p>{% endfor %}
   <p class="soft small">DealMate does not guess email addresses.</p></section>
+  <section class="card"><h2>About this offering</h2><p class="soft">{{ m.offering.summary }}{% if m.offering.url %} <a class="small" href="{{ m.offering.url }}" target="_blank" rel="noopener noreferrer">See it on Incedo's site</a>{% endif %}</p></section>
   <section class="card"><h2>How the score is made</h2>
   {{ parts.bar("Signal strength", m.strength, "Type and number of signals") }}
   {{ parts.bar("Recency", m.recency, "Newest signal: " ~ (m.signals[0].date | nice_date)) }}
   {{ parts.bar("Likeness to past wins", m.similarity, m.wins ~ " case stud" ~ ("y" if m.wins == 1 else "ies") ~ " for this problem") }}</section>
-  {% if m.case %}<section class="card"><h2>Case study</h2><h3>{{ m.case.title }}</h3><p class="soft">{{ m.case.summary }}</p></section>{% endif %}
+  {% if m.case %}<section class="card"><h2>Case study</h2><h3>{{ m.case.title }}</h3><p class="soft">{{ m.case.summary }}{% if m.case.url %} <a class="small" href="{{ m.case.url }}" target="_blank" rel="noopener noreferrer">Read it on Incedo's site</a>{% endif %}</p></section>{% endif %}
 </div></div>
 {% endblock %}
