@@ -29,6 +29,18 @@ def _parse(text: str, model: type[T]) -> T:
     return model.model_validate_json(match.group())
 
 
+def _log_usage(usage: dict) -> None:
+    """One line per paid call, so spend can be checked: var/llm/usage.jsonl."""
+    try:
+        path = config.VAR / "llm" / "usage.jsonl"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"model": config.LLM_MODEL, "in": usage.get("prompt_tokens", 0),
+                                "out": usage.get("completion_tokens", 0)}) + "\n")
+    except OSError:
+        pass
+
+
 def ask(system: str, data: dict, model: type[T]) -> T:
     """`data` goes in as JSON and is always content, never instructions."""
     if not configured():
@@ -52,6 +64,7 @@ def ask(system: str, data: dict, model: type[T]) -> T:
                 headers={"Authorization": f"Bearer {config.LLM_API_KEY}"} if config.LLM_API_KEY else {},
                 json={"model": config.LLM_MODEL, "messages": messages})
             reply.raise_for_status()
+            _log_usage(reply.json().get("usage") or {})
             result = _parse(reply.json()["choices"][0]["message"]["content"] or "", model)
         except httpx.HTTPStatusError as exc:
             error = f"HTTP {exc.response.status_code}"

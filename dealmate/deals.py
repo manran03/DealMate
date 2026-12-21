@@ -19,7 +19,9 @@ class Message(BaseModel):
 PROMPT = """You help an Incedo account manager prepare a short, polite business email.
 Use only the facts given. Do not invent numbers, results, names or promises. Do not mention scores, internal ticket IDs or the
 phrase "pain point". If case_study is given, refer to it only in its anonymised form. Address contact_name if given,
-otherwise write "Hello,". Body: 90 to 140 words, plain text, ending with the sender's name. Also give three short talking points."""
+otherwise write "Hello,". Pick the two strongest facts from evidence and say them plainly; do not list every record or figure.
+For a new contact, refer to the public news lightly and do not claim to know their internal problems.
+Body: 90 to 140 words, plain text, ending with "Kind regards," and the sender's name. Also give three short talking points."""
 
 
 def now() -> str:

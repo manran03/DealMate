@@ -14,4 +14,5 @@ def pain_ids() -> set[str]:
 
 
 def pain_list() -> list[dict]:
-    return [{"id": p["id"], "name": p["name"]} for p in load("pain_points")]
+    """Keywords go along as signs, so the model knows e.g. that missing lineage is a data quality problem."""
+    return [{"id": p["id"], "name": p["name"], "signs": p["keywords"]} for p in load("pain_points")]

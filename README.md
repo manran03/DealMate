@@ -28,7 +28,9 @@ To connect the services below, copy `.env.example` to `.env`, fill it in and res
 |---|---|
 | `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | Keyword rules find problems and a template writes emails. The sidebar says so. |
 | `SEC_USER_AGENT` | SEC filings are skipped. This is the main free source of leads. |
-| `TAVILY_API_KEY` | Web news search is skipped. |
+| `CURRENTS_API_KEY` | Currents API news is skipped (free key from currentsapi.services). |
+
+Google News RSS needs no setting and always runs.
 
 After adding the LLM settings, stop the app and run `load_graph.py` again so the model reads the records.
 
@@ -60,7 +62,7 @@ If the database cannot be opened, the saved pages still open, with a notice. Cha
 | `dealmate/extract.py` | Tags records with a problem and an exact quote |
 | `dealmate/opportunities.py`, `prospects.py` | The two engines |
 | `dealmate/scoring.py` | All score maths |
-| `dealmate/market/` | SEC EDGAR, GDELT, web search and the scan |
+| `dealmate/market/` | SEC EDGAR, Google News, Currents and the scan |
 | `dealmate/guardrails.py` | Quote check and client-name check |
 | `dealmate/deals.py` | Drafts, approvals and deal stages |
 | `dealmate/web/` | Pages |
@@ -76,5 +78,4 @@ Run `pytest`. It uses a temporary database and never touches your demo data.
 - Demo login only. A real rollout needs single sign-on and a database server with its own permissions. LadybugDB runs inside one app on one machine.
 - Keyword rules miss signals and sometimes pick weak ones. Check a lead's source before using it.
 - The name check catches full client names, not nicknames or descriptions.
-- GDELT often refuses requests when busy. The scan continues without it.
 - Job postings, call transcripts, CRM and Jira are phase 2, after legal and data-owner approval.

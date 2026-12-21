@@ -15,7 +15,7 @@ os.environ["DEALMATE_VAR"] = TEMP
 from dealmate import catalogue, config, extract, graph  # noqa: E402
 
 config.LLM_BASE_URL = config.LLM_MODEL = config.LLM_API_KEY = ""
-config.SEC_USER_AGENT = config.TAVILY_API_KEY = ""
+config.SEC_USER_AGENT = config.CURRENTS_API_KEY = ""
 config.DB_PATH = Path(TEMP) / "graph.lbug"
 
 
@@ -31,7 +31,7 @@ def data():
 
 def lead(pid, name, pain, day, **extra):
     signal = {"pain": pain, "type": "programme", "quote": "A quote from the source.", "url": "https://example.com/a", "date": day,
-              "title": "Headline", "source": "GDELT", "method": "rules"}
+              "title": "Headline", "source": "Google News", "method": "rules"}
     return {"id": pid, "name": name, "industry": "Banking", "contacts": [], "signals": [signal], **extra}
 
 

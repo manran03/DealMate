@@ -10,10 +10,10 @@ from urllib.parse import urlparse
 import httpx
 
 from .. import config, graph, prospects
-from . import edgar, gdelt, search
+from . import currents, edgar, gnews
 
 log = logging.getLogger(__name__)
-SOURCES = {"SEC EDGAR": edgar, "GDELT": gdelt, "Web search": search}
+SOURCES = {"SEC EDGAR": edgar, "Google News": gnews, "Currents": currents}
 MAX_AGE_DAYS = 180
 _running = threading.Lock()
 

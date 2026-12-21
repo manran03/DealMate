@@ -6,7 +6,7 @@ import httpx
 import pytest
 
 from dealmate import auth, catalogue, config, extract, graph, guardrails, llm, opportunities, prospects, scoring
-from dealmate.market import edgar, gdelt, scan, search
+from dealmate.market import currents, edgar, gnews, scan
 
 TODAY = date(2026, 6, 1)
 WATCH = [{"id": "keycorp", "name": "KeyCorp", "aliases": ["KeyCorp", "KeyBank"], "cik": 1, "industry": "Banking"}]
@@ -17,7 +17,7 @@ def ago(n):
 
 
 def item(**kw):
-    return {"id": "r1", "source": "GDELT", "company": "KeyCorp", "title": "KeyBank news", "url": "https://example.com/1", "date": ago(3),
+    return {"id": "r1", "source": "Google News", "company": "KeyCorp", "title": "KeyBank news", "url": "https://example.com/1", "date": ago(3),
             "text": "", "type": "news", **kw}
 
 
@@ -176,30 +176,26 @@ def test_scan_survives_failed_sources(monkeypatch):
     def broken(_):
         raise httpx.ConnectError("down")
     news = item(title="KeyBank plans core banking overhaul", date=str(date.today()))
-    monkeypatch.setattr(gdelt, "fetch", lambda w: [news])
+    monkeypatch.setattr(gnews, "fetch", lambda w: [news])
+    monkeypatch.setattr(currents, "skip_reason", lambda: "no key")
     monkeypatch.setattr(edgar, "skip_reason", lambda: None)
     monkeypatch.setattr(edgar, "fetch", broken)
     result = scan.run_live()
-    assert {s["name"]: s["status"] for s in result["sources"]} == {"SEC EDGAR": "failed", "GDELT": "ok", "Web search": "skipped"}
+    assert {s["name"]: s["status"] for s in result["sources"]} == {"SEC EDGAR": "failed", "Google News": "ok", "Currents": "skipped"}
     assert len(stored) == 1
 
-    monkeypatch.setattr(gdelt, "fetch", broken)
+    monkeypatch.setattr(gnews, "fetch", broken)
     with pytest.raises(scan.ScanFailed):
         scan.run_live()
     assert len(stored) == 1 and scan.load_saved() == result  # the good scan is still there
 
-    # EDGAR is back, GDELT is not: the earlier GDELT signal is carried over.
+    # EDGAR is back, Google News is not: the earlier Google News signal is carried over.
     filing = item(source="SEC EDGAR", title="8-K", url="https://sec.gov/9", text="KeyBank will update its data platform during the next year.", date=str(date.today()))
     monkeypatch.setattr(edgar, "fetch", lambda w: [filing])
-    assert {s["source"] for s in scan.run_live()["prospects"][0]["signals"]} == {"SEC EDGAR", "GDELT"}
+    assert {s["source"] for s in scan.run_live()["prospects"][0]["signals"]} == {"SEC EDGAR", "Google News"}
 
 
 def test_source_parsers():
-    rows = gdelt.parse({"articles": [{"title": "KeyBank hires", "url": "u", "seendate": "20260530T101500Z"}, {"title": "Other", "url": "v", "seendate": "20260530T101500Z"}]}, WATCH)
-    assert [(r["company"], r["date"]) for r in rows] == [("KeyCorp", "2026-05-30")]
-    rows = search.parse({"results": [{"title": "Newtown Bank", "url": "u", "content": "c", "published_date": "Sat, 30 May 2026 10:00:00 GMT"},
-                                     {"title": "Undated", "url": "v", "content": "c"}]}, WATCH)
-    assert [(r["company"], r["date"]) for r in rows] == [(None, "2026-05-30")]
     recent = {"form": ["8-K", "10-Q", "8-K"], "filingDate": ["2026-05-01", "2026-05-02", "2026-05-03"], "accessionNumber": ["1-2", "3", "4-5"],
               "primaryDocument": ["a.htm", "b.htm", "c.htm"], "items": ["2.02,9.01", "", "5.02"]}
     assert [f["item"] for f in edgar.pick(recent, "2026-01-01")] == ["5.02", "2.02"]
@@ -225,3 +221,17 @@ def test_saved_scan_is_valid_json_when_present():
     if path.exists():
         for p in json.loads(path.read_text("utf-8"))["prospects"]:
             assert all(s["url"].startswith("http") and s["quote"] for s in p["signals"])
+
+
+def test_google_news_and_currents_parsers():
+    xml = ("<rss><channel>"
+           "<item><title>KeyBank plans core overhaul - Reuters</title><link>https://news.example/1</link><pubDate>Sat, 30 May 2026 10:00:00 GMT</pubDate></item>"
+           "<item><title>Other Bank news - AP</title><link>https://news.example/2</link><pubDate>Sat, 30 May 2026 10:00:00 GMT</pubDate></item>"
+           "<item><title>KeyBank undated - AP</title><link>https://news.example/3</link></item>"
+           "</channel></rss>")
+    rows = gnews.parse(xml, WATCH)
+    assert [(r["company"], r["title"], r["date"]) for r in rows] == [("KeyCorp", "KeyBank plans core overhaul", "2026-05-30")]
+    rows = currents.parse({"news": [{"title": "KeyBank hires CDO", "url": "https://n.example/1", "published": "2026-05-30 10:00:00 +0000", "description": "d"},
+                                    {"title": "Markets rally", "url": "https://n.example/2", "published": "2026-05-30 10:00:00 +0000"},
+                                    {"title": "KeyBank undated", "url": "https://n.example/3"}]}, WATCH)
+    assert [(r["title"], r["date"], r["source"]) for r in rows] == [("KeyBank hires CDO", "2026-05-30", "Currents")]

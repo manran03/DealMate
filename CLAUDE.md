@@ -7,7 +7,7 @@ Read this first. It records decisions and open work from the build sessions. How
 An entry for an Incedo internal idea competition: an AI sales coworker that finds upsell and cross-sell opportunities.
 
 - **Existing clients (main engine):** finds problems in a client's tickets, status reports, meeting notes and news, then ranks Incedo offerings the client has not bought. Score = signal strength x fit x timing, all in `dealmate/scoring.py`.
-- **New clients:** a live scan of SEC EDGAR filings (plus GDELT and Tavily news when they answer) finds real banks with a public reason to talk. Ranked by strength x recency x likeness to past wins.
+- **New clients:** a live scan of SEC EDGAR filings (plus Google News RSS and Currents API news when they answer) finds real banks with a public reason to talk. Ranked by strength x recency x likeness to past wins.
 - **Engines linked:** marking a deal Won creates an anonymised case study, which raises matching leads.
 - **Workspace:** each salesperson logs in and sees only their own accounts, deals and drafts.
 
@@ -47,23 +47,28 @@ The demo must not look like another CRM. Three moments matter most: the evidence
 - Only one process can open the database. Stop the app before running `load_graph.py` or `save_backup.py`.
 - `python scripts/save_backup.py` saves every page per user, so the demo still works read-only if the database cannot be opened.
 - `load_graph.py` changes tracked files. Before `git pull`, run `git restore data/clients tests/answer_key.json`.
-- `.env` holds the LLM proxy details (OpenAI-compatible), `SEC_USER_AGENT`, `TAVILY_API_KEY` and `SESSION_SECRET`. Without the proxy, keyword rules tag records and a template writes emails.
+- `.env` holds the LLM proxy details (OpenAI-compatible), `SEC_USER_AGENT`, `CURRENTS_API_KEY` and `SESSION_SECRET`. Without the proxy, keyword rules tag records and a template writes emails.
 
 ## Tests
 
-`pytest` (31 tests) uses a temporary database and never touches demo data. `test_every_linked_page_opens` crawls every page for both users. In LadybugDB, `collect()` returns null instead of an empty list; use `graph._lists()`.
+`pytest` (32 tests) uses a temporary database and never touches demo data. `test_every_linked_page_opens` crawls every page for both users. In LadybugDB, `collect()` returns null instead of an empty list; use `graph._lists()`.
 
 ## Status, 21 December 2026
 
-Works and tested: both engines, login and access, drafts and approval, deal board, won-deal link, live SEC scan (about 30 seconds), offline read-only mode, and a full browser walkthrough of the demo.
+Works and tested: both engines, login and access, drafts and approval, deal board, won-deal link, live scan (about 45 seconds), offline read-only mode, and a full browser walkthrough of the demo.
+
+AI model, tuned on 21 December with the Incedo proxy and `gpt-6-luna` (cheapest; set in `.env`):
+- **Tagging:** 96% of labelled problem tickets found (keyword rules: 70%), no noise tickets tagged. Pain points go to the model with their keywords as "signs".
+- **Leads:** news headlines about stock, ratings, dividends and similar are dropped in code (`prospects.ROUTINE`) before the model; calls are filled by text size (`prospects.batches`). The last scan gave 13 leads, scores up to the mid 40s, few named contacts.
+- **Emails:** checked for invented numbers, internal wording and other client names; none found in the sample.
+- **Cost:** a full load costs about $0.007, a scan about $0.01, a draft about $0.0003. Every paid call is logged in `var/llm/usage.jsonl`. Replies are cached in `var/llm`, so changing a prompt re-pays only that step.
+- Recall is measured against `tests/answer_key.json`, which the same person wrote; treat it as a sanity check, not an accuracy claim.
 
 Not done yet:
-1. **AI model:** never tested against the real Incedo proxy, only with simulated replies. Check its tagging and emails first. The keyword rules find 66 of 88 problem tickets, so the model's extra finds make a good pitch point.
-2. **Office laptop:** not yet set up or tested on the office network, where the proxy, SEC or pip may be blocked.
-3. **GDELT:** almost always refuses with HTTP 429. Tavily is untested because there is no key yet.
-4. **Lead quality:** four leads, scores 15 to 26, no named contacts. Keyword rules on filings are weak; the AI model should help.
-5. **Offering map:** someone at Incedo should check which problem each offering solves.
-6. **Repository visibility:** it was still public on 21 December. The user planned to make it private.
-7. **Manager view:** planned, not built. Lowest priority.
+1. **Office laptop:** set up and working on this machine (pip, proxy, SEC). Python needs `truststore` to trust the office network's certificates.
+2. **News sources:** SEC EDGAR, Google News RSS (no key) and Currents (`CURRENTS_API_KEY`). GDELT, Tavily and Finnhub were removed (GDELT throttled this network). Without Tavily, banks outside the watchlist come only from SEC full-text search.
+3. **Offering map:** someone at Incedo should check which problem each offering solves. Some lead matches are loose (e.g. AI news mapped to model governance).
+4. **Repository visibility:** it was still public on 21 December. The user planned to make it private.
+5. **Manager view:** planned, not built. Lowest priority.
 
 Ticket titles still repeat up to six times. Finding all four planted opportunities is not an accuracy result, because the same person wrote the tickets and the keyword rules.

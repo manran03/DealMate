@@ -20,7 +20,9 @@ class Tags(BaseModel):
 
 PROMPT = """You read records from an IT services client: tickets, status reports, meeting notes and news.
 Tag each record that shows a real business problem with a pain_point id from the list.
-Use at most two tags per record. Skip routine requests such as access, hardware and cosmetic changes.
+Each pain point lists typical signs; pick the one whose signs best match the root problem.
+Usually one tag per record. Add a second only when the record states a separate problem, not a knock-on effect of the first.
+Skip routine requests such as access, hardware and cosmetic changes.
 The quote must be copied exactly from that record's title or text, one sentence at most."""
 
 

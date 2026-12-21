@@ -35,12 +35,25 @@ class Found(BaseModel):
 
 
 PROMPT = """You read public news and filings to find banks and financial firms that may need IT services.
-signals: real business or technology needs of a bank or financial firm, with a pain_point id from the list. Skip technology
-vendors, consultancies, boilerplate, risk-factor wording, accounting reconciliations and generic statements. A newly appointed
-technology, data or risk leader counts as a signal. If nothing fits a record, return nothing for it.
-people: senior business or technology leaders that a record names in a current or newly appointed role at that company.
+signals: a current or planned business or technology need of a bank or financial firm, with a pain_point id from the list
+(each lists typical signs). Count: cyber incidents or breaches, new or growing technology, AI, data, digital or payments
+initiatives, higher technology spend, consent orders still in force, and newly appointed technology, data or risk leaders. Skip:
+- work that is finished, completed, remediated or lifted, and costs already spent on past projects;
+- stock, rating, dividend, earnings-date and sponsorship news; lawsuits about single customers;
+- launches of new customer features or products, which show the bank is already delivering, not a need;
+- technology vendors, consultancies, boilerplate, risk-factor wording, accounting reconciliations and generic statements.
+If nothing fits a record, return nothing for it.
+people: technology, data, digital, operations, risk, payments or innovation leaders that a record names in a current or newly
+appointed role at that company. Full first and last name only. Skip directors, board members, finance and accounting roles.
 Use the record's company when it is given, otherwise the company's name as written in the record.
 Every quote must be copied exactly from the record, one sentence at most. A person's quote must contain the name and the role."""
+
+# Headlines about markets, not needs. Dropped before the model sees them, which also saves tokens.
+ROUTINE = re.compile(r"dividend|price target|stock price|share price|\bshares?\b|\bstocks?\b|rating|options chain|\bcharts?\b|"
+                     r"earnings|results|\bQ[1-4]\b|stadium|\bpark\b|outperform|underperform|initiates|maintains|reaffirms|"
+                     r"upgraded|downgraded|prime (?:lending )?rate|\bROTCE\b|valuation|investment case|fair value|form 8-k|"
+                     r"\bquote\b|food drive|investors?\b|attorneys|class action|board of directors|\(\w+\) is getting|"
+                     r"\bmarket\b|ideas\b|grants?\b|celebrat|body|medical|police|sheriff|\| news$", re.I)
 
 # Wording in filings that looks like a current need but is not: accounting, legal or already finished.
 BOILERPLATE = re.compile(r"gaap|forward-looking|securities and exchange|exhibit|risk factors|reconciliation of|complet|successful|terminat|lifted|have implemented|has implemented", re.I)
@@ -87,11 +100,25 @@ def _batch(batch: list[dict]) -> tuple[Found, str]:
         return _rules(batch), "rules"
 
 
-def extract(items: list[dict], watchlist: list[dict], size: int = 5) -> list[dict]:
+def batches(items: list[dict], budget: int = 14000, most: int = 30) -> list[list[dict]]:
+    """Fills each call up to a text budget: headlines are short, so one call can take many."""
+    out, cur, used = [], [], 0
+    for item in items:
+        size = len(item["title"]) + len(item["text"])
+        if cur and (used + size > budget or len(cur) >= most):
+            out.append(cur)
+            cur, used = [], 0
+        cur.append(item)
+        used += size
+    return out + [cur] if cur else out
+
+
+def extract(items: list[dict], watchlist: list[dict]) -> list[dict]:
     """Returns companies with checked signals and contacts. Anything that fails a check is dropped."""
+    items = [i for i in items if i["source"] == "SEC EDGAR" or not ROUTINE.search(i["title"])]
     by_id = {i["id"]: i for i in items}
     with ThreadPoolExecutor(6) as pool:
-        results = list(pool.map(_batch, [items[i:i + size] for i in range(0, len(items), size)]))
+        results = list(pool.map(_batch, batches(items)))
     companies: dict[str, dict] = {}
 
     def company(item: dict, name: str) -> dict | None:
