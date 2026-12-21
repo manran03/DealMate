@@ -1,0 +1,69 @@
+# DealMate: handover notes
+
+Read this first. It records decisions and open work from the build sessions. How to install, run and demo the app is in README.md.
+
+## What it is
+
+An entry for an Incedo internal idea competition: an AI sales coworker that finds upsell and cross-sell opportunities.
+
+- **Existing clients (main engine):** finds problems in a client's tickets, status reports, meeting notes and news, then ranks Incedo offerings the client has not bought. Score = signal strength x fit x timing, all in `dealmate/scoring.py`.
+- **New clients:** a live scan of SEC EDGAR filings (plus GDELT and Tavily news when they answer) finds real banks with a public reason to talk. Ranked by strength x recency x likeness to past wins.
+- **Engines linked:** marking a deal Won creates an anonymised case study, which raises matching leads.
+- **Workspace:** each salesperson logs in and sees only their own accounts, deals and drafts.
+
+The demo must not look like another CRM. Three moments matter most: the evidence path (records -> problem -> offering -> case study), the live market scan, and the second salesperson being unable to open the first one's client. Polish those before anything else.
+
+## Stack and why
+
+| Choice | Reason |
+|---|---|
+| LadybugDB, embedded graph with Cypher | No server or password. Replaced Neo4j at the user's request. |
+| `ladybug==0.18.3`, pinned | The Windows builds of 0.19.1 to 0.23.1 that were checked miss the OpenSSL DLLs they need. Do not upgrade without testing on Windows. |
+| FastAPI, Jinja2 templates, HTMX | Node is not installed. The app runs as one Python process. Replaced Streamlit to look like a product. |
+| Plain Python pipeline | No LangGraph or vector store. A fixed list of 15 problems in `data/catalogue/pain_points.json` does the matching. |
+| Python 3.12, `.venv` in the project | Tested version |
+
+## Rules to keep
+
+- **Evidence:** every tag needs an exact quote that exists in its source (`guardrails.quote_in_text`). An opportunity without verified evidence is not shown.
+- **Access:** every client query in `dealmate/graph.py` goes through the user's `CAN_ACCESS`. Not found and not allowed return the same 404.
+- **No leaks:** drafts that name another client are blocked. Prompts never mix two clients' records. "Similar clients bought this" only appears with three or more peers.
+- **Nothing is sent:** emails are drafts that the account manager edits and approves.
+- **Real companies:** leads are real banks, so they are never offered concept products, and their emails only mention case studies Incedo has published.
+- **No LinkedIn**, and no guessed email addresses.
+- **Commits:** author `manran03` with the GitHub no-reply address, already set in this repo's Git config. No `Co-Authored-By: Claude` line. Do not push without the user asking.
+
+## Data
+
+- **Synthetic:** all clients, tickets, deals and values come from `scripts/generate_data.py` (seed 7, dates relative to today). Edit that file, not `data/clients/*.json`, which is rewritten on every load. The planted answers are in `tests/answer_key.json`; the app never reads it.
+- **Main client:** Calder & Wren Bank, owned by `manan` (Manan Ranka). Four planted opportunities: Incedo Navigator (reconciliation), AI & Data Services (data quality), Experience Design (onboarding), Cloud Cost Control (cloud cost). The second user `daniel` owns Pellworth Credit Union. Password for both: `dealmate-demo`.
+- **Offerings:** ten are from Incedo's public website, with links. Three are marked "(concept)" and made up. Which problem each offering solves is our own mapping and has not been checked by anyone at Incedo.
+- **Case studies:** three were published by Incedo (linked). Four are labelled illustrative. Only the B2B payments one was read in full.
+- **Leads:** `data/prospects/saved_scan.json` is a real scan of SEC filings, used when a live scan fails.
+
+## Running it
+
+- `python scripts/load_graph.py` regenerates the data, tags it and builds a fresh database at `%LOCALAPPDATA%\dealmate\graph.lbug`. It resets deals and drafts.
+- Only one process can open the database. Stop the app before running `load_graph.py` or `save_backup.py`.
+- `python scripts/save_backup.py` saves every page per user, so the demo still works read-only if the database cannot be opened.
+- `load_graph.py` changes tracked files. Before `git pull`, run `git restore data/clients tests/answer_key.json`.
+- `.env` holds the LLM proxy details (OpenAI-compatible), `SEC_USER_AGENT`, `TAVILY_API_KEY` and `SESSION_SECRET`. Without the proxy, keyword rules tag records and a template writes emails.
+
+## Tests
+
+`pytest` (31 tests) uses a temporary database and never touches demo data. `test_every_linked_page_opens` crawls every page for both users. In LadybugDB, `collect()` returns null instead of an empty list; use `graph._lists()`.
+
+## Status, 21 December 2026
+
+Works and tested: both engines, login and access, drafts and approval, deal board, won-deal link, live SEC scan (about 30 seconds), offline read-only mode, and a full browser walkthrough of the demo.
+
+Not done yet:
+1. **AI model:** never tested against the real Incedo proxy, only with simulated replies. Check its tagging and emails first. The keyword rules find 66 of 88 problem tickets, so the model's extra finds make a good pitch point.
+2. **Office laptop:** not yet set up or tested on the office network, where the proxy, SEC or pip may be blocked.
+3. **GDELT:** almost always refuses with HTTP 429. Tavily is untested because there is no key yet.
+4. **Lead quality:** four leads, scores 15 to 26, no named contacts. Keyword rules on filings are weak; the AI model should help.
+5. **Offering map:** someone at Incedo should check which problem each offering solves.
+6. **Repository visibility:** it was still public on 21 December. The user planned to make it private.
+7. **Manager view:** planned, not built. Lowest priority.
+
+Ticket titles still repeat up to six times. Finding all four planted opportunities is not an accuracy result, because the same person wrote the tickets and the keyword rules.
