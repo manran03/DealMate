@@ -2,6 +2,11 @@
 {% block main %}
 <div class="head"><div><h1>{{ a.name }}</h1><p class="soft">{{ a.industry }}. SOW ends {{ a.sow_end | nice_date }}.</p></div><span class="tag {{ a.health }}">Health: {{ a.health }}</span></div>
 <div class="cols"><div>
+  {% if agent_on %}<section class="card"><h2>Research agent</h2>
+  <p class="soft">An AI agent investigates this client on its own: it reads records, checks owners, peers, case studies and the renewal date, and can save a draft. You still approve everything.</p>
+  <button class="btn" hx-post="/accounts/{{ a.id }}/investigate" hx-target="#agent" hx-disabled-elt="this" hx-indicator="#agentbusy">Investigate with agent</button>
+  <p class="note htmx-indicator" id="agentbusy" role="status">The agent is working through the records. This can take up to a minute.</p>
+  <div id="agent">{% include "_agent.html" %}</div></section>{% endif %}
   <section class="card"><h2>Opportunities</h2><ul class="rows">
   {% for o in opps %}<li><div><a href="/accounts/{{ a.id }}/opportunities/{{ o.offering.id }}"><b>{{ o.offering.name }}</b></a><div class="soft small">{{ o.pain }}, shown by {{ o.counts | counts }}</div></div><span class="mark num">{{ o.score }}</span></li>
   {% else %}<li class="soft">No evidence-backed opportunities for this client.</li>{% endfor %}</ul></section>

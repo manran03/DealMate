@@ -52,7 +52,8 @@ If the database cannot be opened, the saved pages still open, with a notice. Cha
 3. Show **Who to contact**, choose **Prepare email draft**, edit it, then **Approve and add to deals**. Nothing is sent.
 4. Open **Leads** and choose **Scan market** (about 30 seconds). Open a lead, show the source link and claim it. Note the score of a "Regulatory reporting risk" lead.
 5. Copy the address of the Calder & Wren opportunity, log out, log in as `daniel` and paste it: "Not available".
-6. Log back in as `manan`. In **Deals**, set the Marlowe Savings Bank "AI & Data Services" deal to **Won**. Open **Leads**: regulatory leads have moved up, backed by one more anonymised case study.
+6. Optional, needs the AI model: on the Calder & Wren account page choose **Investigate with agent**. Open **How the agent got here** to show the steps it chose, the checked quotes and the draft it saved for approval.
+7. Log back in as `manan`. In **Deals**, set the Marlowe Savings Bank "AI & Data Services" deal to **Won**. Open **Leads**: regulatory leads have moved up, backed by one more anonymised case study.
 
 ## How it works
 
@@ -65,9 +66,10 @@ If the database cannot be opened, the saved pages still open, with a notice. Cha
 | `dealmate/market/` | SEC EDGAR, Google News, Currents and the scan |
 | `dealmate/guardrails.py` | Quote check and client-name check |
 | `dealmate/deals.py` | Drafts, approvals and deal stages |
+| `dealmate/agent/` | Optional LangGraph research agent: picks its own tools, then code checks its quotes |
 | `dealmate/web/` | Pages |
 
-Safeguards in code: quotes must exist in the source, drafts that name another client are blocked, prompts never mix clients, peer counts appear only for three or more clients, and every message needs approval.
+Safeguards in code: quotes must exist in the source, drafts that name another client are blocked, prompts never mix clients, peer counts appear only for three or more clients, and every message needs approval. The research agent has no tool to approve, send, claim or move a deal, never overwrites an existing draft, and its quotes are kept only if they are in records it was shown.
 
 ## Tests
 

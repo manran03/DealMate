@@ -20,7 +20,8 @@ The demo must not look like another CRM. Three moments matter most: the evidence
 | LadybugDB, embedded graph with Cypher | No server or password. Replaced Neo4j at the user's request. |
 | `ladybug==0.18.3`, pinned | The Windows builds of 0.19.1 to 0.23.1 that were checked miss the OpenSSL DLLs they need. Do not upgrade without testing on Windows. |
 | FastAPI, Jinja2 templates, HTMX | Node is not installed. The app runs as one Python process. Replaced Streamlit to look like a product. |
-| Plain Python pipeline | No LangGraph or vector store. A fixed list of 15 problems in `data/catalogue/pain_points.json` does the matching. |
+| Plain Python pipeline | The engines use no LangGraph or vector store. A fixed list of 15 problems in `data/catalogue/pain_points.json` does the matching. |
+| LangGraph, research agent only | `dealmate/agent/` is an optional "Investigate with agent" button on account and lead pages. The model picks one tool per step through `llm.ask` (JSON, no native tool calling), up to 8 steps. Hidden when the model or `langgraph` is missing. |
 | Python 3.12, `.venv` in the project | Tested version |
 
 ## Rules to keep
@@ -29,6 +30,7 @@ The demo must not look like another CRM. Three moments matter most: the evidence
 - **Access:** every client query in `dealmate/graph.py` goes through the user's `CAN_ACCESS`. Not found and not allowed return the same 404.
 - **No leaks:** drafts that name another client are blocked. Prompts never mix two clients' records. "Similar clients bought this" only appears with three or more peers.
 - **Nothing is sent:** emails are drafts that the account manager edits and approves.
+- **Agent:** its tools wrap the access-checked functions with the user id fixed in code. It has no tool to approve, send, claim or move deals. It may save a draft (never overwriting an existing one) and log notes labelled "Agent:". Final quotes are kept only if they are in text a tool showed it.
 - **Real companies:** leads are real banks, so they are never offered concept products, and their emails only mention case studies Incedo has published.
 - **No LinkedIn**, and no guessed email addresses.
 - **Commits:** author `manran03` with the GitHub no-reply address, already set in this repo's Git config. No `Co-Authored-By: Claude` line. Do not push without the user asking.
@@ -51,7 +53,7 @@ The demo must not look like another CRM. Three moments matter most: the evidence
 
 ## Tests
 
-`pytest` (32 tests) uses a temporary database and never touches demo data. `test_every_linked_page_opens` crawls every page for both users. In LadybugDB, `collect()` returns null instead of an empty list; use `graph._lists()`.
+`pytest` (42 tests; `tests/test_agent.py` drives the agent with a scripted model) uses a temporary database and never touches demo data. `test_every_linked_page_opens` crawls every page for both users. In LadybugDB, `collect()` returns null instead of an empty list; use `graph._lists()`.
 
 ## Status, 21 December 2026
 
@@ -69,6 +71,7 @@ Not done yet:
 2. **News sources:** SEC EDGAR, Google News RSS (no key) and Currents (`CURRENTS_API_KEY`). GDELT, Tavily and Finnhub were removed (GDELT throttled this network). Without Tavily, banks outside the watchlist come only from SEC full-text search.
 3. **Offering map:** someone at Incedo should check which problem each offering solves. Some lead matches are loose (e.g. AI news mapped to model governance).
 4. **Repository visibility:** it was still public on 21 December. The user planned to make it private.
-5. **Manager view:** planned, not built. Lowest priority.
+5. **Research agent:** built 22 December and tested with a scripted model only. Not yet run against the Incedo proxy; check its tool choices and cost on Calder & Wren Bank first.
+6. **Manager view:** planned, not built. Lowest priority.
 
 Ticket titles still repeat up to six times. Finding all four planted opportunities is not an accuracy result, because the same person wrote the tickets and the keyword rules.

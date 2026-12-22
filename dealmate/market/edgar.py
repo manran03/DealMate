@@ -133,3 +133,9 @@ def fetch(watchlist: list[dict]) -> list[dict]:
     if errors and not out:
         raise errors[0]
     return out
+
+
+def filings_for(w: dict) -> list[dict]:
+    """Recent 8-K filings of one watchlist bank. For a single-company look-up, such as the research agent's."""
+    with httpx.Client(headers={"User-Agent": config.SEC_USER_AGENT}, timeout=12, follow_redirects=True) as client:
+        return _company(client, w)

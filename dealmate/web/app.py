@@ -9,7 +9,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from .. import auth, deals, graph, llm, opportunities, prospects
+from .. import agent, auth, deals, graph, llm, opportunities, prospects
 from ..guardrails import Blocked
 from ..market import scan
 
@@ -71,7 +71,7 @@ Text = Annotated[str, Form()]
 
 
 def page(request: Request, name: str, user: dict | None = None, status: int = 200, **ctx) -> HTMLResponse:
-    ctx |= {"user": user, "llm_on": llm.configured(), "offline": graph.is_down(), "today": date.today(),
+    ctx |= {"user": user, "llm_on": llm.configured(), "agent_on": agent.available(), "offline": graph.is_down(), "today": date.today(),
             "notice": request.query_params.get("notice") if request.query_params.get("notice") in NOTICES else None, "notices": NOTICES}
     return templates.TemplateResponse(request, name, ctx, status_code=status)
 
@@ -167,7 +167,26 @@ def account(request: Request, user: User, cid: str):
         raise missing()
     return page(request, "account.html", user, a=acc, opps=opportunities.ranked(uid, cid), space=graph.whitespace(uid, cid),
                 sources=graph.sources(uid, cid), activity=graph.activity(uid, cid),
-                deals=[d for d in graph.deals(uid) if d["target_id"] == cid])
+                deals=[d for d in graph.deals(uid) if d["target_id"] == cid], run=agent.last_run(uid, "client", cid))
+
+
+def investigate(request: Request, user: dict, kind: str, target: str):
+    """The optional research agent. Not found and not allowed give the same 404 as everywhere else."""
+    try:
+        result = agent.run(user, kind, target)
+    except agent.NotFound:
+        raise missing()
+    return page(request, "_agent.html", user, run=result)
+
+
+@app.post("/accounts/{cid}/investigate")
+def investigate_account(request: Request, user: User, cid: str):
+    return investigate(request, user, "client", cid)
+
+
+@app.post("/leads/{pid}/investigate")
+def investigate_lead(request: Request, user: User, pid: str):
+    return investigate(request, user, "prospect", pid)
 
 
 def my_draft(uid: str, kind: str, target: str, offering: str) -> dict | None:
@@ -213,7 +232,7 @@ def lead_page(request, user, pid, status=200, **extra):
     nodes = [{"label": s["type"].capitalize(), "sub": s["title"], "href": f"#sig-{i}"} for i, s in enumerate(best["signals"], 1)]
     return page(request, "lead.html", user, status, p=lead, m=best, mine=mine, kind="prospect", target=pid,
                 draft=my_draft(user["id"], "prospect", pid, best["offering"]["id"]) if mine else None,
-                path=evidence_path(nodes, best["pain"], best["offering"]["name"], best["case"]), **extra)
+                path=evidence_path(nodes, best["pain"], best["offering"]["name"], best["case"]), run=agent.last_run(user["id"], "prospect", pid), **extra)
 
 
 @app.get("/leads/{pid}")

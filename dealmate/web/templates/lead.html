@@ -4,6 +4,11 @@
 <div class="score"><b class="num">{{ p.score }}</b><span class="soft small">out of 100</span></div></div>
 <section class="card"><h2>Why DealMate suggests this</h2>{{ parts.path_svg(path, "Public signals") }}</section>
 <div class="cols"><div>
+  {% if agent_on %}<section class="card"><h2>Research agent</h2>
+  <p class="soft">An AI agent looks into this company on its own: it reviews the signals, searches for newer news and filings and looks for a named contact. It can save a draft only for a lead you have claimed.</p>
+  <button class="btn" hx-post="/leads/{{ p.id }}/investigate" hx-target="#agent" hx-disabled-elt="this" hx-indicator="#agentbusy">Investigate with agent</button>
+  <p class="note htmx-indicator" id="agentbusy" role="status">The agent is reading public sources. This can take up to a minute.</p>
+  <div id="agent">{% include "_agent.html" %}</div></section>{% endif %}
   {% if mine %}{{ parts.message(kind, target, m.offering.id, draft, error, typed) }}
   {% else %}<section class="card"><h2>Email draft</h2>{% if p.claimed %}<p class="soft">{{ p.claimed.name }} is working on this lead.</p>{% else %}<p class="soft">Claim this lead to prepare a message.</p><form method="post" action="/leads/{{ p.id }}/claim"><button class="btn">Claim lead</button></form>{% endif %}</section>{% endif %}
   <section class="card"><h2>Signals</h2>

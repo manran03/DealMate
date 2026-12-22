@@ -1,0 +1,13 @@
+{% if run %}{% if not run.ok %}<p class="note warn" role="alert">{{ run.error }}</p>{% else %}
+<div class="agentrun">
+<p class="soft small">Agent run, {{ run.at | nice_time }}. {{ run.steps | length }} step{{ "" if run.steps | length == 1 else "s" }}.{% if run.stopped != "finished" %} It did not reach a conclusion.{% endif %}</p>
+<p>{{ run.summary }}</p>
+{% if run.offering %}<p><b>Recommended:</b> {{ run.offering.name }}</p>{% endif %}
+{% if run.next_step %}<p><b>Next step:</b> {{ run.next_step }}</p>{% endif %}
+{% for q in run.quotes %}<blockquote>{{ q.quote }}</blockquote><p class="soft small">{{ q.record_id }}: {{ q.title }}{% if q.url %} <a href="{{ q.url }}" target="_blank" rel="noopener noreferrer">Source</a>{% endif %}</p>{% endfor %}
+{% if run.dropped %}<p class="soft small">{{ run.dropped }} quote{{ "" if run.dropped == 1 else "s" }} removed because {{ "it was" if run.dropped == 1 else "they were" }} not found in the records the agent read.</p>{% endif %}
+{% if run.drafts %}<p class="note">The agent saved a draft for {{ run.drafts | join(", ") }}. <a href="/drafts">Review it in Drafts</a>. Nothing has been sent.</p>{% endif %}
+<details><summary>How the agent got here</summary>
+<ol>{% for s in run.steps %}<li><b>{{ s.action }}</b> <span class="soft small">{{ s.args_text }}</span>{% if s.reason %}<div class="soft small">{{ s.reason }}</div>{% endif %}
+<details><summary class="small">Result</summary><div class="full">{{ s.result }}</div></details></li>{% endfor %}</ol></details>
+</div>{% endif %}{% endif %}
